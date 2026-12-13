@@ -1,0 +1,390 @@
+import os
+
+NAV = [
+    ("Home", "index.html", None),
+    ("About", "pages/about.html", [
+        ("Conference", "pages/about-conference.html"),
+        ("Department of Civil Engineering", "pages/department-civil.html"),
+    ]),
+    ("Conference", "pages/call-for-paper.html", [
+        ("Ethics Statement", "pages/ethics.html"),
+        ("Call for Paper", "pages/call-for-paper.html"),
+        ("Committee", "pages/committee.html"),
+        ("Acknowledgment", "pages/acknowledgment.html"),
+        ("Peer Review Policy", "pages/peer-review.html"),
+        ("Registration Fee", "pages/registration-fee.html"),
+        ("Venue", "pages/venue.html"),
+        ("Contact", "pages/contact.html"),
+        ("Important Dates", "pages/important-dates.html"),
+    ]),
+    ("Submission", "pages/submission.html", None),
+    ("Publication", "pages/publication.html", None),
+    ("Registration", "pages/registration.html", None),
+    ("ISDCP", "pages/isdcp.html", [
+        ("ISDCP 2025", "pages/isdcp-2025.html"),
+        ("ISDCP 2026", "pages/isdcp-2026.html"),
+    ]),
+]
+
+SIDE = [
+    ("About", ["about-conference", "department-civil"]),
+    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "registration-fee", "venue", "contact", "important-dates"]),
+    ("ISDCP", ["isdcp-2025", "isdcp-2026"]),
+]
+
+DATES = [
+    ("Abstract submission", "15 January 2027"),
+    ("Notification of acceptance", "10 February 2027"),
+    ("Full paper submission", "20 February 2027"),
+    ("Camera-ready paper", "10 March 2027"),
+    ("Early registration closes", "15 March 2027"),
+    ("Conference days", "19–20 February 2027"),
+]
+
+THEMES = [
+    ("Resilient infrastructure", "Design for floods, quakes and ageing assets."),
+    ("Structural engineering", "Advanced materials, analysis and retrofitting."),
+    ("Geotechnical engineering", "Foundations, ground improvement, slope stability."),
+    ("Water resources", "Hydrology, urban drainage and water quality."),
+    ("Transportation", "Sustainable mobility, pavements and traffic systems."),
+    ("Construction practice", "BIM, project management and safety."),
+    ("Environment & sustainability", "Green building, waste and climate adaptation."),
+]
+
+
+def lab(p):
+    return p.split("/")[-1][:-5]
+
+
+def title(s):
+    return {
+        "ethics": "Ethics Statement",
+        "call-for-paper": "Call for Paper",
+        "peer-review": "Peer Review Policy",
+        "isdcp-2025": "ISDCP 2025",
+        "isdcp-2026": "ISDCP 2026",
+        "about-conference": "About the Conference",
+        "department-civil": "Department of Civil Engineering",
+    }.get(s, s.replace("-", " ").title())
+
+
+def head(root, t, home=False, active_slug="index"):
+    chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+    nav = ""
+    for n, p, sub in NAV:
+        d = '<ul class="dd">' + "".join(f'<li><a href="{root}{sp}">{sn}</a></li>' for sn, sp in sub) + "</ul>" if sub else ""
+        is_active = (active_slug == "index" and p == "index.html") or (p.endswith(f"/{active_slug}.html")) or (sub and any(sp.endswith(f"/{active_slug}.html") for _, sp in sub))
+        cls_a = ' class="active"' if is_active else ""
+        icon = chev if sub else ""
+        nav += f'<li class="{"has-dd" if sub else ""}"><a href="{root}{p}"{cls_a}>{n}{icon}</a>{d}</li>'
+
+    logo_err = "this.parentElement.classList.add('is-empty');this.remove()"
+    css = "".join(
+        f'<link rel="stylesheet" href="{root}css/{c}.css">'
+        for c in ["style", "header", "homepage" if home else "pages", "footer", "responsive"]
+    )
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | ISDCP 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+{css}</head><body>
+<div class="topbar"><div class="wrap">
+<span class="topbar-notice"><span class="topbar-dot" aria-hidden="true"></span><span><b>Call for papers is open.</b> Abstracts due 15 January 2027</span></span>
+<span class="topbar-links">
+<a href="mailto:isdcp@college.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>isdcp@college.edu</a>
+<a href="tel:+910000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>+91 00000 00000</a>
+</span></div></div>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="{root}index.html" aria-label="SRIET ISDCP 2026 Home">
+  <span class="logo-slot college-slot" title="College Logo Space (assets/images/college-logo.png)">
+    <img src="{root}assets/images/college-logo.png" alt="College Logo" onerror="{logo_err}">
+    <span class="logo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 18h18M2 21h20"/></svg><span>College Logo</span></span>
+  </span>
+  <span class="logo-slot conf-slot" title="Conference Logo Space (assets/images/isdcp-logo.png)">
+    <img src="{root}assets/images/isdcp-logo.png" alt="ISDCP Logo" onerror="{logo_err}">
+    <span class="logo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg><span>ISDCP Logo</span></span>
+  </span>
+  <span class="brand-sep" aria-hidden="true"></span>
+  <span class="brand-text">
+    <span class="brand-college">SRIET · Coimbatore</span>
+    <span class="brand-name">ISDCP 2026</span>
+    <span class="brand-dept">Dept. of Civil Engineering</span>
+  </span>
+</a>
+<button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<nav aria-label="Main"><ul>{nav}</ul></nav>
+<a class="btn nav-cta" href="{root}pages/submission.html">Submit paper</a>
+</div></header>'''
+
+
+SOC = {
+    "f": "M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6C16.700 2.600 15.700 2.500 14.600 2.500c-2.400 0-4 1.500-4 4.100v1.900H8v3.200h2.600V21.500H14v-9.800h2.500l.4-3.200z",
+    "i": "M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.500a4.500 4.500 0 110 9 4.500 4.500 0 010-9zm0 2a2.500 2.500 0 100 5 2.500 2.500 0 000-5zM17.500 6a1 1 0 110 2 1 1 0 010-2z",
+    "l": "M4.500 9H8v11H4.500zM6.200 3.500a2 2 0 110 4 2 2 0 010-4zM10 9h3.300v1.500c.5-.9 1.700-1.800 3.400-1.800 3.500 0 4.300 2.300 4.300 5.300V20h-3.500v-5.200c0-1.300 0-2.800-1.800-2.800s-2 1.300-2 2.700V20H10z",
+    "y": "M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 001.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z",
+}
+
+
+def foot(root):
+    fb = "this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fb',textContent:this.alt}))"
+    soc = "".join(f'<a href="#" aria-label="{n}"><svg viewBox="0 0 24 24"><path d="{SOC[k]}"/></svg></a>' for k, n in [("f", "Facebook"), ("i", "Instagram"), ("l", "LinkedIn"), ("y", "YouTube")])
+    col = lambda h, items: f'<div class="f-col"><h4>{h}</h4>' + "".join(f'<a href="#">{x}</a>' for x in items) + "</div>"
+    ic = lambda d: f'<span class="ic"><svg viewBox="0 0 24 24">{d}</svg></span>'
+    return f'''<section class="cta-band"><div class="cta-text"><small>Interested in joining us ?</small><h2>Join Us For Information About<br>New Student Admissions</h2><a class="cta-btn" href="{root}pages/contact.html">Contact Us</a></div>
+<div class="cta-img"><img src="{root}assets/images/college-building.jpg" alt="SRIET College Campus Building" onerror="this.parentElement.classList.add('noimg');this.remove()"></div></section>
+<footer class="site-footer"><div class="f-top"><div class="f-brand"><div class="row"><img src="{root}assets/images/college-logo.png" alt="SRIET" onerror="{fb}"><div><h3>SRIET</h3><p>Sri Ranganathar Institute of Engineering and Technology</p></div></div>
+<p class="f-follow">Follow Us</p><div class="f-social">{soc}</div></div>
+{col("Quick Links",["Career @SRIET","Beyond Education","Alumni","NAAC","Grievance Form","Idea Lab","Online Survey"])}
+{col("Research",["List of Doctorates","Faculty Publications","Research patents","Funded Projects","External Collaborations"])}
+{col("Admission",["Eligibility Criteria","Scholarships","Tution Fee","BE Application Form","BE Lateral Entry Application Form","Reach Us"])}
+<div class="f-sketch"></div></div>
+<div class="f-info"><div class="f-item">{ic('<path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>')}<div><h4>Address</h4><p>SF NO : 162, Athipalayam, Thudiyalur to Kovil palayam Road, Coimbatore, India – 641 110.</p></div></div>
+<div class="f-item">{ic('<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>')}<div><h4>Contact</h4><p>0422 2697792, 7502665999, 7402664999, 7402667999</p></div></div>
+<div class="f-item">{ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<div><h4>E-mail</h4><p><a href="mailto:principal@sriet.ac.in">principal@sriet.ac.in</a></p></div></div></div>
+<div class="f-copy"><p>Copyright © 2026 SRIET. All rights reserved.</p><span>Developed &amp; Maintained By <img src="{root}assets/images/infygain-logo.png" alt="infygain" onerror="this.replaceWith(document.createTextNode('infygain'))"></span></div></footer>
+<script src="{root}js/main.js"></script><script src="{root}js/navigation.js"></script><script src="{root}js/dropdown.js"></script></body></html>'''
+
+
+dl = "<ul class='timeline'>" + "".join(f"<li><b>{d}</b>{n}</li>" for n, d in DATES) + "</ul>"
+tbl = "<table><tr><th>Milestone</th><th>Date</th></tr>" + "".join(f"<tr><td>{n}</td><td>{d}</td></tr>" for n, d in DATES) + "</table>"
+L = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
+
+P = {
+    "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a> or the <a href='department-civil.html'>Department of Civil Engineering</a>.</p>"),
+    "about-conference": ("ISDCP is a forum for new research and field practice in civil engineering.", "<h2>Aims</h2>" + L("Share original research and case studies", "Connect academia with industry", "Encourage young researchers") + "<h2>Who should attend</h2><p>Faculty, scholars, consultants, contractors and public-sector engineers.</p>"),
+    "department-civil": ("The Department of Civil Engineering teaches and researches the built environment.", "<h2>Profile</h2><p>Add the department history, laboratories, faculty strength and accreditation here.</p><h2>Facilities</h2>" + L("Structural and concrete laboratory", "Geotechnical laboratory", "Environmental and transportation laboratories")),
+    "ethics": ("ISDCP expects honest, original and respectful scholarship.", "<h2>Authors</h2>" + L("Submit original work not under review elsewhere", "Cite sources and disclose funding and conflicts of interest", "No fabricated data or duplicate submission") + "<h2>Reviewers and editors</h2>" + L("Keep manuscripts confidential", "Review without bias", "Declare conflicts of interest") + "<p class='note'>Plagiarism above the stated similarity threshold leads to rejection.</p>"),
+    "call-for-paper": ("We invite original papers on the themes below.", "<h2>Themes</h2>" + L(*[t for t, _ in THEMES]) + "<h2>Paper types</h2>" + L("Full research papers", "Case studies from practice", "Review papers") + "<p><a class='btn' href='submission.html'>Submit your paper</a></p>"),
+    "committee": ("The committee guides the programme and the review.", "<h2>Chief patron</h2><p>Name, Principal</p><h2>Conference chair</h2><p>Name, Head of Department</p><h2>Organizing secretary</h2><p>Name, Designation</p><h2>Technical programme committee</h2><p>Add member names and institutions here.</p>"),
+    "acknowledgment": ("We thank everyone who made ISDCP possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
+    "peer-review": ("Every paper is checked by at least two reviewers.", "<h2>Process</h2>" + L("Editorial check for scope, format and similarity", "Double-blind review by two experts", "Decision: accept, revise or reject", "Revised papers are verified before final acceptance") + "<h2>Criteria</h2>" + L("Originality", "Technical soundness", "Clarity", "Relevance to the themes")),
+    "registration-fee": ("Fees cover the sessions, proceedings and refreshments.", "<table><tr><th>Category</th><th>Early</th><th>Regular</th></tr><tr><td>Student / Scholar</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Faculty</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Industry</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>International</td><td>USD 000</td><td>USD 000</td></tr></table><p class='note'>Replace the placeholder amounts with the approved fees.</p>"),
+    "venue": ("The conference takes place on our college campus.", "<h2>Address</h2><p>Sri Ranganathar Institute of Engineering and Technology, Coimbatore, Tamil Nadu.</p><h2>Getting here</h2>" + L("Nearest railway station", "Nearest airport", "Local transport options") + "<h2>Map</h2><p>Embed your map here.</p>"),
+    "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:isdcp@college.edu'>isdcp@college.edu</a></p><h2>Phone</h2><p>+91 00000 00000</p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
+    "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
+    "submission": ("Prepare your paper using the guidelines and send it through the portal.", "<h2>Guidelines</h2>" + L("Length: 6–8 pages, A4, single column", "English; 12 pt body text", "Title, abstract of up to 250 words, 4–6 keywords", "Submit as PDF and Word through the portal", "References in a consistent numeric style") + "<h2>How to submit</h2>" + L("Register an author account", "Upload the paper", "Track review status by email") + "<p><a class='btn' href='#'>Open submission portal</a></p>"),
+    "publication": ("Accepted and presented papers will be published.", "<h2>Proceedings</h2><p>Add the publisher, ISBN or ISSN and indexing details.</p><h2>Selected papers</h2><p>Add the partner journals and the selection process.</p>"),
+    "registration": ("At least one author must register for each accepted paper.", "<h2>Steps</h2>" + L("Check the <a href='registration-fee.html'>fee</a> for your category", "Pay online or by bank transfer", "Upload the receipt", "Receive confirmation by email") + "<p><a class='btn' href='#'>Register now</a></p>"),
+    "isdcp": ("Browse earlier and current editions.", "<h2>Editions</h2>" + L("<a href='isdcp-2026.html'>ISDCP 2026</a>", "<a href='isdcp-2025.html'>ISDCP 2025</a>")),
+    "isdcp-2025": ("The 2025 edition archive.", "<h2>Highlights</h2><p>Add the dates, the number of papers, the keynote speakers and the photo gallery.</p><h2>Proceedings</h2><p>Link to the 2025 proceedings.</p>"),
+    "isdcp-2026": ("The current edition.", "<h2>Overview</h2><p>See <a href='important-dates.html'>important dates</a> and the <a href='call-for-paper.html'>call for paper</a>.</p>"),
+}
+
+for s, (lead, body) in P.items():
+    t = title(s)
+    grp = next((g for g, l in SIDE if s in l), None)
+    side = '<aside class="side">' + "".join(f'<a href="{x}.html">{title(x)}</a>' for x in dict(SIDE)[grp]) + "</aside>" if grp else '<aside class="side"></aside>'
+    crumb = f'<a href="../index.html">Home</a> / {grp + " / " if grp else ""}{t}'
+    with open(f"pages/{s}.html", "w") as f:
+        f.write(
+            head("../", t, False, s)
+            + f'<section class="banner"><div class="wrap"><p class="crumbs">{crumb}</p><h1>{t}</h1></div></section><main class="page"><div class="wrap">{side}<div class="content"><p class="lead">{lead}</p>{body}</div></div></main>'
+            + foot("../")
+        )
+
+th = "".join(
+    f'<article class="theme-card"><span class="theme-num">0{i+1}</span><h3>{a}</h3><p>{b}</p></article>'
+    for i, (a, b) in enumerate(THEMES)
+)
+th += (
+    '<article class="theme-cta">'
+    '<div><small>Call for Papers</small><h3>Submit Your Research</h3>'
+    '<p>Share original papers, case studies, and technical reviews with peer reviewers.</p></div>'
+    '<a class="btn" href="pages/call-for-paper.html">View Call for Paper</a>'
+    '</article>'
+)
+
+tl = "<ul class='timeline'>" + "".join(f"<li><b>{d}</b>{n}</li>" for n, d in DATES) + "</ul>"
+ppl = "".join(f"<div class='person'><i>{r[0]}</i><b>Name</b><span>{r}</span></div>" for r in ["Chief Patron", "Conference Chair", "Organizing Secretary", "Technical Chair"])
+
+home = head("", "Home", True, "index") + f'''<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="chip">Department of Civil Engineering · SRIET</span>
+      <h1>ISDCP 2026</h1>
+      <p class="sub">International Conference on Civil Engineering</p>
+      <p class="hero-desc">Advancing resilient structures, sustainable infrastructure, and field-ready engineering research through academic and industry collaboration.</p>
+      <div class="cta">
+        <a class="btn" href="pages/submission.html">Submit a paper</a>
+        <a class="btn ghost" href="pages/registration.html">Register now</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>19–20 February 2027</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>On Campus · Coimbatore</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Double-Blind Peer Review</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="campus-showcase">
+        <img src="assets/images/hero-building.png" alt="Sri Ranganathar Institute of Engineering and Technology Campus">
+        <span class="campus-badge">Host Campus · SRIET</span>
+      </div>
+      <aside class="glance">
+        <h3>Conference at a glance</h3>
+        <dl>
+          <div><dt>Dates</dt><dd>19–20 February 2027</dd></div>
+          <div><dt>Venue</dt><dd>SRIET Campus, Coimbatore</dd></div>
+          <div><dt>Abstract deadline</dt><dd>15 January 2027</dd></div>
+          <div><dt>Format</dt><dd>On campus</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="stripe">
+  <div class="wrap">
+    <p>Conference begins in<small>19 February 2027, 9:00 AM</small></p>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="wrap intro-grid">
+    <div class="intro">
+      <span class="eyebrow">Conference Overview</span>
+      <p class="lead">Safer, stronger and more sustainable infrastructure starts with shared knowledge. ISDCP brings engineers, researchers and students together to share it.</p>
+      <div class="facts">
+        <div><b>2</b><span>days of keynotes, paper sessions &amp; workshops</span></div>
+        <div><b>7</b><span>themes across civil engineering</span></div>
+        <div><b>2</b><span>expert reviewers for every paper</span></div>
+      </div>
+    </div>
+    <figure class="editorial-frame">
+      <img src="assets/images/conference-symposium.jpg" alt="International civil engineering conference keynote session in university auditorium">
+      <figcaption class="editorial-caption">Keynote Lectures &amp; Technical Sessions <span>ISDCP 2026</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Academic Excellence</span><h2>About &amp; Host Department</h2></div>
+      <p class="section-sub">Bridging fundamental civil engineering research with modern construction practice at Sri Ranganathar Institute of Engineering and Technology.</p>
+    </div>
+    <div class="two">
+      <article class="feature-card">
+        <div class="feature-media">
+          <img src="assets/images/civil-infrastructure.jpg" alt="Modern cable-stayed civil engineering bridge and sustainable waterfront">
+          <span class="feature-tag">Symposium Scope</span>
+        </div>
+        <div class="feature-body">
+          <h3>About the conference</h3>
+          <p>Organized by the Department of Civil Engineering, ISDCP covers design, construction and practice across the discipline.</p>
+          <a class="text-link" href="pages/about-conference.html">Read about the conference →</a>
+        </div>
+      </article>
+      <article class="feature-card">
+        <div class="feature-media">
+          <img src="assets/images/civil-lab.jpg" alt="Civil engineering students and faculty testing structures in campus laboratory">
+          <span class="feature-tag">Host Department</span>
+        </div>
+        <div class="feature-body">
+          <h3>Department of Civil Engineering</h3>
+          <p>The department prepares engineers for the built environment through teaching, laboratory work and industry projects.</p>
+          <a class="text-link" href="pages/department-civil.html">Visit the department →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="themes">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Technical Tracks</span><h2>Conference themes</h2></div>
+      <p class="section-sub">Authors are invited to submit original research manuscripts and field case studies across seven specialized domains.</p>
+    </div>
+    <div class="themes">{th}</div>
+  </div>
+</section>
+
+<section class="section alt" id="dates">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Schedule</span><h2>Important dates</h2></div>
+      <p class="section-sub">Key submission, review, and registration milestones for ISDCP 2026.</p>
+    </div>
+    {tl}
+  </div>
+</section>
+
+<section class="section" id="committee">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Leadership</span><h2>Organizing committee</h2></div>
+      <a class="text-link" href="pages/committee.html">See the full committee →</a>
+    </div>
+    <div class="people">{ppl}</div>
+  </div>
+</section>
+
+<section class="section dark" id="info">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Author Workflow</span><h2>Submit, publish, register</h2></div>
+    </div>
+    <div class="info3">
+      <article><span class="step-pill">Step 01 · Review</span><h3>Submission</h3><p>Send full papers of 6–8 pages. Two reviewers check each paper.</p><a class="btn" href="pages/submission.html">Read guidelines</a></article>
+      <article><span class="step-pill">Step 02 · Proceedings</span><h3>Publication</h3><p>Accepted papers appear in the proceedings. Selected papers go to partner journals.</p><a class="btn" href="pages/publication.html">See details</a></article>
+      <article><span class="step-pill">Step 03 · Participation</span><h3>Registration</h3><p>One author per accepted paper must register. Early fees close 15 March 2027.</p><a class="btn" href="pages/registration.html">Register</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="venue">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Location &amp; Inquiries</span><h2>Venue &amp; Contact</h2></div>
+    </div>
+    <div class="venue-grid">
+      <div class="venue-card">
+        <h3>Conference Venue</h3>
+        <p>Sri Ranganathar Institute of Engineering and Technology<br>Athipalayam, Thudiyalur to Kovilpalayam Road, Coimbatore – 641 110</p>
+        <div class="venue-photo">
+          <img src="assets/images/college-building.jpg" alt="SRIET College Campus Building">
+          <span>Main Academic Campus · Coimbatore</span>
+        </div>
+        <div class="map">Embed your campus Google Map here</div>
+        <p style="margin-top:16px"><a class="text-link" href="pages/venue.html">Directions &amp; travel details →</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Contact Organizing Desk</h3>
+        <p style="color:var(--steel)">Reach out to the conference secretariat for paper submission, sponsorship, or accommodation support.</p>
+        <div class="contact-list">
+          <div class="contact-row">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div><strong>Email</strong><a href="mailto:isdcp@college.edu">isdcp@college.edu</a></div>
+          </div>
+          <div class="contact-row">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
+            <div><strong>Phone</strong><p>+91 00000 00000</p></div>
+          </div>
+          <div class="contact-row">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><strong>Department</strong><p>Department of Civil Engineering, SRIET</p></div>
+          </div>
+        </div>
+        <a class="btn outline" href="pages/contact.html">All contact details</a>
+      </div>
+    </div>
+  </div>
+</section>''' + foot("")
+
+with open("index.html", "w") as f:
+    f.write(home)
+
+with open("README.md", "w") as f:
+    f.write(
+        "# ISDCP Website\nOpen `index.html`.\n\n"
+        "## Images in assets/images/\n"
+        "- `college-building.jpg` (3045 x 1232) for hero, venue, and footer banner\n"
+        "- `hero-building.png` for the hero campus showcase\n"
+        "- `conference-symposium.jpg`, `civil-infrastructure.jpg`, `civil-lab.jpg` for homepage editorial sections\n"
+        "- `isdcp-logo.png`, `college-logo.png` for the reserved header & footer logo slots\n"
+        "- `footer-sketch.png` (optional white line drawing of the building, transparent PNG)\n"
+        "- `infygain-logo.png` (optional)\n\n"
+        "## Edit\n"
+        "- Countdown date: `js/main.js`\n"
+        "- Shared content: `build.py`, then `python3 build.py`\n"
+        "- Colours: top of the `css/style.css` (`--ink:#140F86`)\n"
+    )

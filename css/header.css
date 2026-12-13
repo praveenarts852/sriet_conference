@@ -1,0 +1,54 @@
+/* Top Institutional Utility Bar */
+.topbar{background:var(--deep);color:#dbe0ff;font:500 .82rem var(--ui);border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.topbar-notice{display:inline-flex;align-items:center;gap:10px}
+.topbar-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,180,0,.22);flex:none}
+.topbar b{color:var(--amber);font-weight:700}
+.topbar-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar-links a{display:inline-flex;align-items:center;gap:6px;color:#edf0ff;text-decoration:none;transition:color .2s}
+.topbar-links a:hover{color:var(--amber)}
+.topbar-links svg{width:14px;height:14px;stroke:var(--amber);fill:none;stroke-width:2;flex:none}
+
+/* Sticky Institutional Header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 28px rgba(14,11,84,.08);border-bottom:3px solid var(--amber)}
+.site-header .bar{display:flex;align-items:center;gap:20px;min-height:88px;padding-top:8px;padding-bottom:8px;position:relative}
+
+/* Dedicated College & Conference Logo Zone */
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+.logo-slot{width:58px;height:58px;border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 10px rgba(20,15,134,.07);display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden;flex:none;transition:border-color .2s,box-shadow .2s}
+.brand:hover .logo-slot{border-color:var(--amber);box-shadow:0 4px 14px rgba(20,15,134,.12)}
+.logo-slot img{width:100%;height:100%;object-fit:contain}
+.logo-slot.is-empty{background:linear-gradient(145deg,#f8f9ff,#eef1fb);border:1.5px dashed #9ea6d4}
+.logo-placeholder{display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:var(--ink);line-height:1.05}
+.logo-slot.is-empty .logo-placeholder{display:flex}
+.logo-placeholder svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7}
+.logo-placeholder span{font:700 .55rem var(--ui);text-transform:uppercase;letter-spacing:.04em;color:var(--steel)}
+
+.brand-sep{width:1.5px;height:42px;background:linear-gradient(180deg,var(--amber),var(--line));flex:none}
+.brand-text{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.brand-college{font:700 .72rem var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--steel);line-height:1.2;white-space:nowrap}
+.brand-name{font:700 1.25rem var(--serif);color:var(--ink);line-height:1.15;letter-spacing:-.01em}
+.brand-dept{font:600 .78rem var(--ui);color:var(--blue2);line-height:1.25}
+
+/* Main Navigation */
+nav{margin-left:auto}
+nav>ul{display:flex;align-items:center;list-style:none;gap:2px}
+nav li{position:relative}
+nav>ul>li>a{display:inline-flex;align-items:center;gap:5px;padding:10px 12px;color:var(--navy);text-decoration:none;font:600 .91rem var(--ui);border-radius:7px;position:relative;transition:color .2s,background .2s;white-space:nowrap}
+nav>ul>li>a:hover,nav>ul>li>a.active,nav>ul>li:focus-within>a{color:var(--ink);background:rgba(20,15,134,.05)}
+nav>ul>li>a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2.5px;background:var(--amber);border-radius:2px;transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+nav>ul>li:hover>a::after,nav>ul>li>a.active::after,nav>ul>li:focus-within>a::after{transform:scaleX(1)}
+
+.has-dd>a .chev{width:13px;height:13px;stroke:var(--amber-d);fill:none;stroke-width:2.4;transition:transform .2s;flex:none}
+.has-dd:hover>a .chev,.has-dd.open>a .chev{transform:rotate(180deg)}
+
+/* Dropdown Menu */
+.dd{position:absolute;top:calc(100% + 4px);left:0;min-width:255px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:0 0 10px 10px;list-style:none;display:none;box-shadow:0 18px 36px rgba(14,11,84,.16);padding:8px 0;z-index:80}
+.dd a{display:block;font:500 .9rem var(--ui);color:var(--navy);text-decoration:none;padding:10px 18px;transition:background .18s,padding-left .18s,color .18s}
+.dd a:hover{background:var(--paper);color:var(--ink);padding-left:24px}
+li.open>.dd,li:hover>.dd,li:focus-within>.dd{display:block}
+
+.nav-cta{padding:10px 20px;font-size:.88rem;border-radius:8px;white-space:nowrap;flex-shrink:0}
+.nav-toggle{display:none;margin-left:auto;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;font:700 .88rem var(--ui);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.nav-toggle:hover{border-color:var(--amber);background:#fff}
+.nav-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2}

@@ -1,0 +1,54 @@
+.banner{
+  position:relative;
+  background:
+    linear-gradient(105deg,rgba(11,8,77,.95) 0%,rgba(20,15,134,.85) 60%,rgba(11,8,77,.78) 100%),
+    url(../assets/images/college-building.jpg) center/cover no-repeat,
+    var(--ink);
+  color:#fff;
+  padding:60px 0 48px;
+  overflow:hidden;
+  border-bottom:4px solid var(--amber);
+}
+.banner::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.banner .wrap{position:relative}
+.banner h1{color:#fff;font-size:clamp(2rem,5vw,3.1rem)}
+.crumbs{font:500 .88rem var(--ui);color:#d3daf5;margin-bottom:10px}
+.crumbs a{color:var(--amber);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+
+.page{padding:56px 0 84px}
+.page .wrap{display:grid;grid-template-columns:250px 1fr;gap:48px}
+.side{
+  align-self:start;
+  position:sticky;
+  top:114px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 0;
+  box-shadow:var(--shadow-sm);
+}
+.side:empty{display:none}
+.side a{display:block;padding:10px 18px;text-decoration:none;color:var(--steel);font:600 .93rem var(--ui);border-left:3px solid transparent;transition:all .18s}
+.side a:hover,.side a.on{color:var(--ink);background:var(--paper);border-left-color:var(--amber)}
+
+.content{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:36px 40px;
+  box-shadow:var(--shadow-sm);
+}
+.content h2{font-size:1.5rem;margin:32px 0 12px}
+.content h2:first-of-type{margin-top:26px}
+.content ul{margin:10px 0 0 22px}
+.content li{margin:7px 0}
+.content table{width:100%;border-collapse:collapse;margin-top:14px;background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.content th,.content td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+.content th{background:var(--ink);color:#fff;font:600 .92rem var(--ui)}
+.note{margin-top:24px;padding:16px 20px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;font-size:.95rem}

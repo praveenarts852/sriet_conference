@@ -91,9 +91,9 @@ def head(root, t, home=False, active_slug="index"):
     <img src="{root}assets/images/college-logo.png" alt="College Logo" onerror="{logo_err}">
     <span class="logo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 18h18M2 21h20"/></svg><span>College Logo</span></span>
   </span>
-  <span class="logo-slot conf-slot" title="Conference Logo Space (assets/images/isdcp-logo.png)">
-    <img src="{root}assets/images/isdcp-logo.png" alt="ISDCP Logo" onerror="{logo_err}">
-    <span class="logo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg><span>ISDCP Logo</span></span>
+  <span class="logo-slot conf-slot" title="Conference Logo Space (assets/images/icieem-logo.png)">
+    <img src="{root}assets/images/icieem-logo.png" alt="ICIEEM Logo" onerror="{logo_err}">
+    <span class="logo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg><span>ICIEEM Logo</span></span>
   </span>
   <span class="brand-sep" aria-hidden="true"></span>
   <span class="brand-text">
@@ -157,7 +157,19 @@ P = {
         "<h2>Campus Highlights</h2>" + L("Dedicated engineering departments and research laboratories", "Industry-aligned technical programmes and idea labs", "Active student chapters and national/international conferences"),
     ),
     "ethics": ("ICIEEM expects honest, original and respectful scholarship.", "<h2>Authors</h2>" + L("Submit original work not under review elsewhere", "Cite sources and disclose funding and conflicts of interest", "No fabricated data or duplicate submission") + "<h2>Reviewers and editors</h2>" + L("Keep manuscripts confidential", "Review without bias", "Declare conflicts of interest") + "<p class='note'>Plagiarism above the stated similarity threshold leads to rejection.</p>"),
-    "call-for-paper": ("We invite original papers on the themes below.", "<h2>Themes</h2>" + L(*[t for t, _ in THEMES]) + "<h2>Paper types</h2>" + L("Full research papers", "Case studies from practice", "Review papers") + "<p><a class='btn' href='submission.html'>Submit your paper</a></p>"),
+    "call-for-paper": (
+        "ICIEEM 2024 invites full-length original research contributions from science, and engineering professionals from industries, R&D organizations, academic institutions, government departments, and research scholars from across the world.",
+        "<p>The major topics covered by ICIEEM’24 but not limited, to the following themes:</p>"
+        "<h2>1. Materials Science</h2>"
+        "<p>Advanced materials, Biomaterials, Composite materials, Energy storage and conversion materials, Renewable materials, Functional materials, Nano materials, Building materials, Chemical materials, 3D materials, Smart/Intelligent materials/Intelligent systems, Magnetic materials, and smart materials for specific applications, MEMS and structural control, Active materials in MEMS applications, Materials property, and characterisation.</p>"
+        "<h2>2. Renewable Energy</h2>"
+        "<p>Energy-efficient Buildings, Energy &amp; Behavior, Transportation &amp; Water Systems, CO2 Capture, Bioenergy, Geothermal, Photovoltaics, Renewable Fuels, Solar Thermal &amp; Wind Energy.</p>"
+        "<h2>3. Sustainable Environment</h2>"
+        "<p>Eco-Friendly Environmental, Air Quality, Climate, Integrated Modeling, Land Use, Land Cover, Water.</p>"
+        "<h2>4. Multi-disciplinary Innovations</h2>"
+        "<p>Advanced structural materials, Green building materials and technology, Intelligent Transport Systems (ITS) for Sustainable transportation, Industrial and Domestic waste Management, Internet of Things (IoT) applications in Construction Industry, Machine learning techniques, Big data analysis in the geotechnical field, Post-disaster damage analysis using sophisticated image processing and statistical interpretation tools, transportation structures strengthened with smart power systems, additive manufacturing or 3D printing technology in construction, Novel cementitious mixtures, Advancements in the structural health monitoring systems integrated with IoT.</p>"
+        "<p><a class='btn' href='submission.html'>Submit your paper</a></p>",
+    ),
     "committee": ("The committee guides the programme and the review.", "<h2>Chief patron</h2><p>Name, Principal</p><h2>Conference chair</h2><p>Name, Head of Department</p><h2>Organizing secretary</h2><p>Name, Designation</p><h2>Technical programme committee</h2><p>Add member names and institutions here.</p>"),
     "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
     "peer-review": ("Every paper is checked by at least two reviewers.", "<h2>Process</h2>" + L("Editorial check for scope, format and similarity", "Double-blind review by two experts", "Decision: accept, revise or reject", "Revised papers are verified before final acceptance") + "<h2>Criteria</h2>" + L("Originality", "Technical soundness", "Clarity", "Relevance to the themes")),

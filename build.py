@@ -81,11 +81,11 @@ def head(root, t, home=False, active_slug="index"):
 <div class="topbar"><div class="wrap">
 <span class="topbar-notice"><span class="topbar-dot" aria-hidden="true"></span><span><b>Call for papers is open.</b> Abstracts due 15 January 2027</span></span>
 <span class="topbar-links">
-<a href="mailto:isdcp@college.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>isdcp@college.edu</a>
+<a href="mailto:icieem@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>icieem@gmail.com</a>
 <a href="tel:+910000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>+91 00000 00000</a>
 </span></div></div>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="{root}index.html" aria-label="SRIET ISDCP 2026 Home">
+<a class="brand" href="{root}index.html" aria-label="SRIET ICIEEM 2027 Home">
   <span class="logo-slot college-slot" title="College Logo Space (assets/images/college-logo.png)">
     <img src="{root}assets/images/college-logo.png" alt="College Logo" onerror="{logo_err}">
     <span class="logo-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 18h18M2 21h20"/></svg><span>College Logo</span></span>
@@ -97,7 +97,7 @@ def head(root, t, home=False, active_slug="index"):
   <span class="brand-sep" aria-hidden="true"></span>
   <span class="brand-text">
     <span class="brand-college">SRIET · Coimbatore</span>
-    <span class="brand-name">ISDCP 2026</span>
+    <span class="brand-name">ICIEEM 2027</span>
     <span class="brand-dept">Dept. of Civil Engineering</span>
   </span>
 </a>
@@ -141,17 +141,17 @@ L = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
 
 P = {
     "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a>, the <a href='department-civil.html'>Department of Civil Engineering</a>, or <a href='about-sriet.html'>SRIET</a>.</p>"),
-    "about-conference": ("ISDCP is a forum for new research and field practice in civil engineering.", "<h2>Aims</h2>" + L("Share original research and case studies", "Connect academia with industry", "Encourage young researchers") + "<h2>Who should attend</h2><p>Faculty, scholars, consultants, contractors and public-sector engineers.</p>"),
+    "about-conference": ("ICIEEM is a forum for new research and field practice in civil engineering.", "<h2>Aims</h2>" + L("Share original research and case studies", "Connect academia with industry", "Encourage young researchers") + "<h2>Who should attend</h2><p>Faculty, scholars, consultants, contractors and public-sector engineers.</p>"),
     "department-civil": ("The Department of Civil Engineering teaches and researches the built environment.", "<h2>Profile</h2><p>Add the department history, laboratories, faculty strength and accreditation here.</p><h2>Facilities</h2>" + L("Structural and concrete laboratory", "Geotechnical laboratory", "Environmental and transportation laboratories")),
     "about-sriet": ("Sri Ranganathar Institute of Engineering and Technology (SRIET) fosters academic excellence, research, and engineering innovation in Coimbatore.", "<h2>Institution Profile</h2><p>Located at Athipalayam, Thudiyalur to Kovilpalayam Road, Coimbatore – 641 110, SRIET prepares engineering graduates through modern laboratories, industry collaboration, and multidisciplinary research.</p><h2>Campus Highlights</h2>" + L("Dedicated engineering departments and research laboratories", "Industry-aligned technical programmes and idea labs", "Active student chapters and national/international conferences")),
-    "ethics": ("ISDCP expects honest, original and respectful scholarship.", "<h2>Authors</h2>" + L("Submit original work not under review elsewhere", "Cite sources and disclose funding and conflicts of interest", "No fabricated data or duplicate submission") + "<h2>Reviewers and editors</h2>" + L("Keep manuscripts confidential", "Review without bias", "Declare conflicts of interest") + "<p class='note'>Plagiarism above the stated similarity threshold leads to rejection.</p>"),
+    "ethics": ("ICIEEM expects honest, original and respectful scholarship.", "<h2>Authors</h2>" + L("Submit original work not under review elsewhere", "Cite sources and disclose funding and conflicts of interest", "No fabricated data or duplicate submission") + "<h2>Reviewers and editors</h2>" + L("Keep manuscripts confidential", "Review without bias", "Declare conflicts of interest") + "<p class='note'>Plagiarism above the stated similarity threshold leads to rejection.</p>"),
     "call-for-paper": ("We invite original papers on the themes below.", "<h2>Themes</h2>" + L(*[t for t, _ in THEMES]) + "<h2>Paper types</h2>" + L("Full research papers", "Case studies from practice", "Review papers") + "<p><a class='btn' href='submission.html'>Submit your paper</a></p>"),
     "committee": ("The committee guides the programme and the review.", "<h2>Chief patron</h2><p>Name, Principal</p><h2>Conference chair</h2><p>Name, Head of Department</p><h2>Organizing secretary</h2><p>Name, Designation</p><h2>Technical programme committee</h2><p>Add member names and institutions here.</p>"),
-    "acknowledgment": ("We thank everyone who made ISDCP possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
+    "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
     "peer-review": ("Every paper is checked by at least two reviewers.", "<h2>Process</h2>" + L("Editorial check for scope, format and similarity", "Double-blind review by two experts", "Decision: accept, revise or reject", "Revised papers are verified before final acceptance") + "<h2>Criteria</h2>" + L("Originality", "Technical soundness", "Clarity", "Relevance to the themes")),
     "registration-fee": ("Fees cover the sessions, proceedings and refreshments.", "<table><tr><th>Category</th><th>Early</th><th>Regular</th></tr><tr><td>Student / Scholar</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Faculty</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Industry</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>International</td><td>USD 000</td><td>USD 000</td></tr></table><p class='note'>Replace the placeholder amounts with the approved fees.</p>"),
     "venue": ("The conference takes place on our college campus.", "<h2>Address</h2><p>Sri Ranganathar Institute of Engineering and Technology, Coimbatore, Tamil Nadu.</p><h2>Getting here</h2>" + L("Nearest railway station", "Nearest airport", "Local transport options") + "<h2>Map</h2><p>Embed your map here.</p>"),
-    "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:isdcp@college.edu'>isdcp@college.edu</a></p><h2>Phone</h2><p>+91 00000 00000</p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
+    "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:icieem@gmail.com'>icieem@gmail.com</a></p><h2>Phone</h2><p>+91 00000 00000</p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
     "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
     "submission": ("Prepare your paper using the guidelines and send it through the portal.", "<h2>Guidelines</h2>" + L("Length: 6–8 pages, A4, single column", "English; 12 pt body text", "Title, abstract of up to 250 words, 4–6 keywords", "Submit as PDF and Word through the portal", "References in a consistent numeric style") + "<h2>How to submit</h2>" + L("Register an author account", "Upload the paper", "Track review status by email") + "<p><a class='btn' href='#'>Open submission portal</a></p>"),
     "publication": ("Accepted and presented papers will be published.", "<h2>Proceedings</h2><p>Add the publisher, ISBN or ISSN and indexing details.</p><h2>Selected papers</h2><p>Add the partner journals and the selection process.</p>"),
@@ -189,7 +189,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
   <div class="wrap">
     <div>
       <span class="chip">Department of Civil Engineering · SRIET</span>
-      <h1>ISDCP 2026</h1>
+      <h1>ICIEEM 2027</h1>
       <p class="sub">International Conference on Civil Engineering</p>
       <p class="hero-desc">Advancing resilient structures, sustainable infrastructure, and field-ready engineering research through academic and industry collaboration.</p>
       <div class="cta">
@@ -240,7 +240,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
     </div>
     <figure class="editorial-frame">
       <img src="assets/images/conference-symposium.jpg" alt="International civil engineering conference keynote session in university auditorium">
-      <figcaption class="editorial-caption">Keynote Lectures &amp; Technical Sessions <span>ISDCP 2026</span></figcaption>
+      <figcaption class="editorial-caption">Keynote Lectures &amp; Technical Sessions <span>ICIEEM 2027</span></figcaption>
     </figure>
   </div>
 </section>
@@ -259,7 +259,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
         </div>
         <div class="feature-body">
           <h3>About the conference</h3>
-          <p>Organized by the Department of Civil Engineering, ISDCP covers design, construction and practice across the discipline.</p>
+          <p>Organized by the Department of Civil Engineering, ICIEEM covers design, construction and practice across the discipline.</p>
           <a class="text-link" href="pages/about-conference.html">Read about the conference →</a>
         </div>
       </article>
@@ -292,7 +292,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
   <div class="wrap">
     <div class="section-head">
       <div><span class="eyebrow">Schedule</span><h2>Important dates</h2></div>
-      <p class="section-sub">Key submission, review, and registration milestones for ISDCP 2026.</p>
+      <p class="section-sub">Key submission, review, and registration milestones for ICIEEM 2027.</p>
     </div>
     {tl}
   </div>
@@ -343,7 +343,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
         <div class="contact-list">
           <div class="contact-row">
             <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <div><strong>Email</strong><a href="mailto:isdcp@college.edu">isdcp@college.edu</a></div>
+            <div><strong>Email</strong><a href="mailto:icieem@gmail.com">icieem@gmail.com</a></div>
           </div>
           <div class="contact-row">
             <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>

@@ -38,13 +38,10 @@ DATES = [
 ]
 
 THEMES = [
-    ("Resilient infrastructure", "Design for floods, quakes and ageing assets."),
-    ("Structural engineering", "Advanced materials, analysis and retrofitting."),
-    ("Geotechnical engineering", "Foundations, ground improvement, slope stability."),
-    ("Water resources", "Hydrology, urban drainage and water quality."),
-    ("Transportation", "Sustainable mobility, pavements and traffic systems."),
-    ("Construction practice", "BIM, project management and safety."),
-    ("Environment & sustainability", "Green building, waste and climate adaptation."),
+    ("Material Science", "Design for floods, quakes and ageing assets."),
+    ("Renewable Energy", "Advanced materials, analysis and retrofitting."),
+    ("Sustainable Environment", "Foundations, ground improvement, slope stability."),
+    ("Multi-disciplinary Innovations", "Hydrology, urban drainage and water quality."),
 ]
 
 

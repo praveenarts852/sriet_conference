@@ -142,8 +142,16 @@ L = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
 
 P = {
     "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a>, the <a href='department-civil.html'>Department of Civil Engineering</a>, or <a href='about-sriet.html'>SRIET</a>.</p>"),
-    "about-conference": ("ICIEEM is a forum for new research and field practice in civil engineering.", "<h2>Aims</h2>" + L("Share original research and case studies", "Connect academia with industry", "Encourage young researchers") + "<h2>Who should attend</h2><p>Faculty, scholars, consultants, contractors and public-sector engineers.</p>"),
-    "department-civil": ("The Department of Civil Engineering teaches and researches the built environment.", "<h2>Profile</h2><p>Add the department history, laboratories, faculty strength and accreditation here.</p><h2>Facilities</h2>" + L("Structural and concrete laboratory", "Geotechnical laboratory", "Environmental and transportation laboratories")),
+    "about-conference": (
+        "The International Conference on Innovations in Energy, Environmental sustainability and Material science (ICIEEM) is a transferring medium of academic experts and industrialists.",
+        "<h2>About ICIEEM</h2>"
+        "<p>Civil Engineers construct the entire world's framework. In doing so, they discreetly shape the historical backdrop of countries around the globe. The vast majority cannot envision existence without Civil Engineers' endless commitment to public health, safety, and way of life. By investigating civil engineering's impact in molding the world today, we can inventively imagine the advancement of tomorrow. High-rise buildings, bridges, subway stations, stunning airports, highways, and hydroelectric dams are part of the intriguing signs of human development and urbanization that Civil Engineers built.</p>",
+    ),
+    "department-civil": (
+        "The Civil Engineering department is considered one of the oldest engineering disciplines, Civil Engineering involves planning, designing, and executing structural works.",
+        "<h2>About Department</h2>"
+        "<p>The profession deals with a wide variety of engineering tasks including designing, supervising, and construction activities of public works like roads, bridges, tunnels, buildings, airports, dams, waterworks, sewage systems, ports, etc., and offers a multitude of challenging career opportunities. The Department of Civil Engineering was started in the year 2010. The Department has well-experienced, dedicated faculty members with different fields of specialization. The Department is well equipped with the latest equipment in the Survey Lab, Strength of Materials Lab, Hydraulics Lab, Concrete &amp; Highway Engg Lab, CADD Lab, Soil Mechanics Lab and Environmental Engineering Lab.</p>",
+    ),
     "about-sriet": (
         "Sri Ranganathar Institute of Engineering and Technology (SRIET) fosters academic excellence, creativity, and engineering leadership in Coimbatore.",
         "<h2>SRIET Profile</h2>"
@@ -174,7 +182,26 @@ P = {
     "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
     "peer-review": ("Every paper is checked by at least two reviewers.", "<h2>Process</h2>" + L("Editorial check for scope, format and similarity", "Double-blind review by two experts", "Decision: accept, revise or reject", "Revised papers are verified before final acceptance") + "<h2>Criteria</h2>" + L("Originality", "Technical soundness", "Clarity", "Relevance to the themes")),
     "registration-fee": ("Fees cover the sessions, proceedings and refreshments.", "<table><tr><th>Category</th><th>Early</th><th>Regular</th></tr><tr><td>Student / Scholar</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Faculty</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Industry</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>International</td><td>USD 000</td><td>USD 000</td></tr></table><p class='note'>Replace the placeholder amounts with the approved fees.</p>"),
-    "venue": ("The conference takes place on our college campus.", "<h2>Address</h2><p>Sri Ranganathar Institute of Engineering and Technology, Coimbatore, Tamil Nadu.</p><h2>Getting here</h2>" + L("Nearest railway station", "Nearest airport", "Local transport options") + "<h2>Map</h2><p>Embed your map here.</p>"),
+    "venue": (
+        "The conference takes place on our college campus.",
+        "<h2>Address</h2>"
+        "<p>Sri Ranganathar Institute of Engineering and Technology (SRIET).<br>"
+        "Athipalayam, Coimbatore,<br>"
+        "Tamilnadu, India<br>"
+        "College Phone:<br>"
+        "Conference Phone:</p>"
+        "<h2>Getting here</h2>"
+        "<p>Getting to Sri Ranganathar Institute of Engineering and Technology (SRIET).</p>"
+        "<p><strong>Nearest Airport:</strong><br>"
+        "1) Coimbatore – Sitra Airport.<br>"
+        "Distance: 15.2 km, 30 Minutes travel</p>"
+        "<p><strong>Nearest Railway stations:</strong><br>"
+        "1) Coimbatore Junction - Distance 17.2 km<br>"
+        "2) Pothanur Junction - Distance 22.2 km</p>"
+        "<p><strong>Nearest Bus Stand:</strong><br>"
+        "1) Coimbatore Bus stand (Singanallur) - Distance 20.2 km</p>"
+        "<h2>Map</h2><p>Embed your map here.</p>",
+    ),
     "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:icieem@gmail.com'>icieem@gmail.com</a></p><h2>Phone</h2><p>+91 00000 00000</p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
     "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
     "submission": ("Prepare your paper using the guidelines and send it through the portal.", "<h2>Guidelines</h2>" + L("Length: 6–8 pages, A4, single column", "English; 12 pt body text", "Title, abstract of up to 250 words, 4–6 keywords", "Submit as PDF and Word through the portal", "References in a consistent numeric style") + "<h2>How to submit</h2>" + L("Register an author account", "Upload the paper", "Track review status by email") + "<p><a class='btn' href='#'>Open submission portal</a></p>"),

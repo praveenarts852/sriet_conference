@@ -3,9 +3,10 @@ import os
 NAV = [
     ("Home", "index.html", None),
     ("About", "pages/about.html", [
+        ("SRIET About", "pages/about-sriet.html"),
         ("Conference", "pages/about-conference.html"),
         ("Department of Civil Engineering", "pages/department-civil.html"),
-        ("SRIET About", "pages/about-sriet.html"),
+        
     ]),
     ("Conference", "pages/call-for-paper.html", [
         ("Ethics Statement", "pages/ethics.html"),
@@ -143,7 +144,18 @@ P = {
     "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a>, the <a href='department-civil.html'>Department of Civil Engineering</a>, or <a href='about-sriet.html'>SRIET</a>.</p>"),
     "about-conference": ("ICIEEM is a forum for new research and field practice in civil engineering.", "<h2>Aims</h2>" + L("Share original research and case studies", "Connect academia with industry", "Encourage young researchers") + "<h2>Who should attend</h2><p>Faculty, scholars, consultants, contractors and public-sector engineers.</p>"),
     "department-civil": ("The Department of Civil Engineering teaches and researches the built environment.", "<h2>Profile</h2><p>Add the department history, laboratories, faculty strength and accreditation here.</p><h2>Facilities</h2>" + L("Structural and concrete laboratory", "Geotechnical laboratory", "Environmental and transportation laboratories")),
-    "about-sriet": ("Sri Ranganathar Institute of Engineering and Technology (SRIET) fosters academic excellence, research, and engineering innovation in Coimbatore.", "<h2>Institution Profile</h2><p>Located at Athipalayam, Thudiyalur to Kovilpalayam Road, Coimbatore – 641 110, SRIET prepares engineering graduates through modern laboratories, industry collaboration, and multidisciplinary research.</p><h2>Campus Highlights</h2>" + L("Dedicated engineering departments and research laboratories", "Industry-aligned technical programmes and idea labs", "Active student chapters and national/international conferences")),
+    "about-sriet": (
+        "Sri Ranganathar Institute of Engineering and Technology (SRIET) fosters academic excellence, creativity, and engineering leadership in Coimbatore.",
+        "<h2>SRIET Profile</h2>"
+        "<div class='profile-split'>"
+        "<div class='profile-text'>"
+        "<p><strong>Sri Ranganathar Institute of Engineering and Technology (SRIET)</strong> was established in 2011 through the vision of Dr. Madan A Sendhil to make a lasting contribution to society. Built as an innovative institution where curiosity, creativity, and intellectual growth drive academic excellence, SRIET develops strong problem-solving abilities and encourages service to the public good across traditional boundaries.</p>"
+        "<p>SRIET&rsquo;s academic culture is anchored in a student-centered learning model. Its curriculum encourages students to think creatively, take intellectual initiative, and develop entrepreneurial problem-solving skills so they graduate ready to thrive as independent, innovative leaders in their fields.</p>"
+        "</div>"
+        "<figure class='profile-media'><img src='../assets/images/sriet-campus.jpg' alt='Sri Ranganathar Institute of Engineering and Technology Campus'></figure>"
+        "</div>"
+        "<h2>Campus Highlights</h2>" + L("Dedicated engineering departments and research laboratories", "Industry-aligned technical programmes and idea labs", "Active student chapters and national/international conferences"),
+    ),
     "ethics": ("ICIEEM expects honest, original and respectful scholarship.", "<h2>Authors</h2>" + L("Submit original work not under review elsewhere", "Cite sources and disclose funding and conflicts of interest", "No fabricated data or duplicate submission") + "<h2>Reviewers and editors</h2>" + L("Keep manuscripts confidential", "Review without bias", "Declare conflicts of interest") + "<p class='note'>Plagiarism above the stated similarity threshold leads to rejection.</p>"),
     "call-for-paper": ("We invite original papers on the themes below.", "<h2>Themes</h2>" + L(*[t for t, _ in THEMES]) + "<h2>Paper types</h2>" + L("Full research papers", "Case studies from practice", "Review papers") + "<p><a class='btn' href='submission.html'>Submit your paper</a></p>"),
     "committee": ("The committee guides the programme and the review.", "<h2>Chief patron</h2><p>Name, Principal</p><h2>Conference chair</h2><p>Name, Head of Department</p><h2>Organizing secretary</h2><p>Name, Designation</p><h2>Technical programme committee</h2><p>Add member names and institutions here.</p>"),

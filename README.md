@@ -12,4 +12,4 @@ Open `index.html`.
 ## Edit
 - Countdown date: `js/main.js`
 - Shared content: `build.py`, then `python3 build.py`
-- Colours: top of the `css/style.css` (`--ink:#140F86`)
+- Colours: top of `css/style.css` (`--ink:#140F86`)

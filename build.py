@@ -5,6 +5,7 @@ NAV = [
     ("About", "pages/about.html", [
         ("Conference", "pages/about-conference.html"),
         ("Department of Civil Engineering", "pages/department-civil.html"),
+        ("SRIET About", "pages/about-sriet.html"),
     ]),
     ("Conference", "pages/call-for-paper.html", [
         ("Ethics Statement", "pages/ethics.html"),
@@ -14,22 +15,17 @@ NAV = [
         ("Peer Review Policy", "pages/peer-review.html"),
         ("Registration Fee", "pages/registration-fee.html"),
         ("Venue", "pages/venue.html"),
-        ("Contact", "pages/contact.html"),
         ("Important Dates", "pages/important-dates.html"),
     ]),
     ("Submission", "pages/submission.html", None),
     ("Publication", "pages/publication.html", None),
     ("Registration", "pages/registration.html", None),
-    ("ISDCP", "pages/isdcp.html", [
-        ("ISDCP 2025", "pages/isdcp-2025.html"),
-        ("ISDCP 2026", "pages/isdcp-2026.html"),
-    ]),
+    ("Contact", "pages/contact.html", None),
 ]
 
 SIDE = [
-    ("About", ["about-conference", "department-civil"]),
-    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "registration-fee", "venue", "contact", "important-dates"]),
-    ("ISDCP", ["isdcp-2025", "isdcp-2026"]),
+    ("About", ["about-conference", "department-civil", "about-sriet"]),
+    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "registration-fee", "venue", "important-dates"]),
 ]
 
 DATES = [
@@ -61,10 +57,9 @@ def title(s):
         "ethics": "Ethics Statement",
         "call-for-paper": "Call for Paper",
         "peer-review": "Peer Review Policy",
-        "isdcp-2025": "ISDCP 2025",
-        "isdcp-2026": "ISDCP 2026",
         "about-conference": "About the Conference",
         "department-civil": "Department of Civil Engineering",
+        "about-sriet": "SRIET About",
     }.get(s, s.replace("-", " ").title())
 
 
@@ -148,9 +143,10 @@ tbl = "<table><tr><th>Milestone</th><th>Date</th></tr>" + "".join(f"<tr><td>{n}<
 L = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
 
 P = {
-    "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a> or the <a href='department-civil.html'>Department of Civil Engineering</a>.</p>"),
+    "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a>, the <a href='department-civil.html'>Department of Civil Engineering</a>, or <a href='about-sriet.html'>SRIET</a>.</p>"),
     "about-conference": ("ISDCP is a forum for new research and field practice in civil engineering.", "<h2>Aims</h2>" + L("Share original research and case studies", "Connect academia with industry", "Encourage young researchers") + "<h2>Who should attend</h2><p>Faculty, scholars, consultants, contractors and public-sector engineers.</p>"),
     "department-civil": ("The Department of Civil Engineering teaches and researches the built environment.", "<h2>Profile</h2><p>Add the department history, laboratories, faculty strength and accreditation here.</p><h2>Facilities</h2>" + L("Structural and concrete laboratory", "Geotechnical laboratory", "Environmental and transportation laboratories")),
+    "about-sriet": ("Sri Ranganathar Institute of Engineering and Technology (SRIET) fosters academic excellence, research, and engineering innovation in Coimbatore.", "<h2>Institution Profile</h2><p>Located at Athipalayam, Thudiyalur to Kovilpalayam Road, Coimbatore – 641 110, SRIET prepares engineering graduates through modern laboratories, industry collaboration, and multidisciplinary research.</p><h2>Campus Highlights</h2>" + L("Dedicated engineering departments and research laboratories", "Industry-aligned technical programmes and idea labs", "Active student chapters and national/international conferences")),
     "ethics": ("ISDCP expects honest, original and respectful scholarship.", "<h2>Authors</h2>" + L("Submit original work not under review elsewhere", "Cite sources and disclose funding and conflicts of interest", "No fabricated data or duplicate submission") + "<h2>Reviewers and editors</h2>" + L("Keep manuscripts confidential", "Review without bias", "Declare conflicts of interest") + "<p class='note'>Plagiarism above the stated similarity threshold leads to rejection.</p>"),
     "call-for-paper": ("We invite original papers on the themes below.", "<h2>Themes</h2>" + L(*[t for t, _ in THEMES]) + "<h2>Paper types</h2>" + L("Full research papers", "Case studies from practice", "Review papers") + "<p><a class='btn' href='submission.html'>Submit your paper</a></p>"),
     "committee": ("The committee guides the programme and the review.", "<h2>Chief patron</h2><p>Name, Principal</p><h2>Conference chair</h2><p>Name, Head of Department</p><h2>Organizing secretary</h2><p>Name, Designation</p><h2>Technical programme committee</h2><p>Add member names and institutions here.</p>"),
@@ -163,9 +159,6 @@ P = {
     "submission": ("Prepare your paper using the guidelines and send it through the portal.", "<h2>Guidelines</h2>" + L("Length: 6–8 pages, A4, single column", "English; 12 pt body text", "Title, abstract of up to 250 words, 4–6 keywords", "Submit as PDF and Word through the portal", "References in a consistent numeric style") + "<h2>How to submit</h2>" + L("Register an author account", "Upload the paper", "Track review status by email") + "<p><a class='btn' href='#'>Open submission portal</a></p>"),
     "publication": ("Accepted and presented papers will be published.", "<h2>Proceedings</h2><p>Add the publisher, ISBN or ISSN and indexing details.</p><h2>Selected papers</h2><p>Add the partner journals and the selection process.</p>"),
     "registration": ("At least one author must register for each accepted paper.", "<h2>Steps</h2>" + L("Check the <a href='registration-fee.html'>fee</a> for your category", "Pay online or by bank transfer", "Upload the receipt", "Receive confirmation by email") + "<p><a class='btn' href='#'>Register now</a></p>"),
-    "isdcp": ("Browse earlier and current editions.", "<h2>Editions</h2>" + L("<a href='isdcp-2026.html'>ISDCP 2026</a>", "<a href='isdcp-2025.html'>ISDCP 2025</a>")),
-    "isdcp-2025": ("The 2025 edition archive.", "<h2>Highlights</h2><p>Add the dates, the number of papers, the keynote speakers and the photo gallery.</p><h2>Proceedings</h2><p>Link to the 2025 proceedings.</p>"),
-    "isdcp-2026": ("The current edition.", "<h2>Overview</h2><p>See <a href='important-dates.html'>important dates</a> and the <a href='call-for-paper.html'>call for paper</a>.</p>"),
 }
 
 for s, (lead, body) in P.items():
@@ -386,5 +379,5 @@ with open("README.md", "w") as f:
         "## Edit\n"
         "- Countdown date: `js/main.js`\n"
         "- Shared content: `build.py`, then `python3 build.py`\n"
-        "- Colours: top of the `css/style.css` (`--ink:#140F86`)\n"
+        "- Colours: top of `css/style.css` (`--ink:#140F86`)\n"
     )

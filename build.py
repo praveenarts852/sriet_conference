@@ -16,6 +16,8 @@ NAV = [
         ("Peer Review Policy", "pages/peer-review.html"),
         ("Registration Fee", "pages/registration-fee.html"),
         ("Venue", "pages/venue.html"),
+        ("Places to Visit", "pages/places-to-visit.html"),
+        ("Keynote Speakers", "pages/keynote-speakers.html"),
         ("Important Dates", "pages/important-dates.html"),
     ]),
     ("Submission", "pages/submission.html", None),
@@ -26,7 +28,7 @@ NAV = [
 
 SIDE = [
     ("About", ["about-conference", "department-civil", "about-sriet"]),
-    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "registration-fee", "venue", "important-dates"]),
+    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "registration-fee", "venue", "places-to-visit", "keynote-speakers", "important-dates"]),
 ]
 
 DATES = [
@@ -58,6 +60,8 @@ def title(s):
         "about-conference": "About the Conference",
         "department-civil": "Department of Civil Engineering",
         "about-sriet": "SRIET About",
+        "places-to-visit": "Places to Visit",
+        "keynote-speakers": "Keynote Speakers",
     }.get(s, s.replace("-", " ").title())
 
 
@@ -123,12 +127,7 @@ def foot(root):
     ic = lambda d: f'<span class="ic"><svg viewBox="0 0 24 24">{d}</svg></span>'
     return f'''<section class="cta-band"><div class="cta-text"><small>Interested in joining us ?</small><h2>Join Us For Information About<br>New Student Admissions</h2><a class="cta-btn" href="{root}pages/contact.html">Contact Us</a></div>
 <div class="cta-img"><img src="{root}assets/images/college-building.jpg" alt="SRIET College Campus Building" onerror="this.parentElement.classList.add('noimg');this.remove()"></div></section>
-<footer class="site-footer"><div class="f-top"><div class="f-brand"><div class="row"><img src="{root}assets/images/college-logo.png" alt="SRIET" onerror="{fb}"><div><h3>SRIET</h3><p>Sri Ranganathar Institute of Engineering and Technology</p></div></div>
-<p class="f-follow">Follow Us</p><div class="f-social">{soc}</div></div>
-{col("Quick Links",["Career @SRIET","Beyond Education","Alumni","NAAC","Grievance Form","Idea Lab","Online Survey"])}
-{col("Research",["List of Doctorates","Faculty Publications","Research patents","Funded Projects","External Collaborations"])}
-{col("Admission",["Eligibility Criteria","Scholarships","Tution Fee","BE Application Form","BE Lateral Entry Application Form","Reach Us"])}
-<div class="f-sketch"></div></div>
+<footer class="site-footer">
 <div class="f-info"><div class="f-item">{ic('<path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>')}<div><h4>Address</h4><p>SF NO : 162, Athipalayam, Thudiyalur to Kovil palayam Road, Coimbatore, India – 641 110.</p></div></div>
 <div class="f-item">{ic('<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>')}<div><h4>Contact</h4><p>0422 2697792, 7502665999, 7402664999, 7402667999</p></div></div>
 <div class="f-item">{ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<div><h4>E-mail</h4><p><a href="mailto:principal@sriet.ac.in">principal@sriet.ac.in</a></p></div></div></div>
@@ -178,7 +177,45 @@ P = {
         "<p>Advanced structural materials, Green building materials and technology, Intelligent Transport Systems (ITS) for Sustainable transportation, Industrial and Domestic waste Management, Internet of Things (IoT) applications in Construction Industry, Machine learning techniques, Big data analysis in the geotechnical field, Post-disaster damage analysis using sophisticated image processing and statistical interpretation tools, transportation structures strengthened with smart power systems, additive manufacturing or 3D printing technology in construction, Novel cementitious mixtures, Advancements in the structural health monitoring systems integrated with IoT.</p>"
         "<p><a class='btn' href='submission.html'>Submit your paper</a></p>",
     ),
-    "committee": ("The committee guides the programme and the review.", "<h2>Chief patron</h2><p>Name, Principal</p><h2>Conference chair</h2><p>Name, Head of Department</p><h2>Organizing secretary</h2><p>Name, Designation</p><h2>Technical programme committee</h2><p>Add member names and institutions here.</p>"),
+    "committee": (
+        "Organizing Committee of ICIEEM.",
+        "".join(
+            f"<h2>{role}</h2><div class='committee-grid'>"
+            + "".join(
+                f"<div class='member-card'>"
+                f"<div class='member-photo'><img src='../assets/images/committee/{img}' alt='{name}' onerror=\"this.parentElement.classList.add('noimg');this.remove()\"></div>"
+                f"<h3>{name}</h3><p>{desc}</p></div>"
+                for name, desc, img in members
+            )
+            + "</div>"
+            for role, members in [
+                ("Chief Patrons", [
+                    ("Dr. Madan A Sendhil", "Chairman", "madan-sendhil.jpg"),
+                    ("Prof. S. Shanmugam", "Managing Trustee", "shanmugam.jpg"),
+                ]),
+                ("Patrons", [
+                    ("Dr. H. Ganesan", "Principal, SRIET", "ganesan.jpg"),
+                    ("Dr. R. Thenmozhi", "Academic Advisor, SRIET", "thenmozhi.jpg"),
+                ]),
+                ("Convenor", [
+                    ("Dr. A. Suresh Kumar", "Prof &amp; Head CIVIL, Sri Ranganathar Institute of Engineering and Technology", "suresh-kumar.jpg"),
+                ]),
+                ("Organizing Chair", [
+                    ("Mr. K. Vijay Sankar", "AP/Civil, SRIET", "vijay-sankar.jpg"),
+                    ("Mr. S. Pream Kumar", "AP/Civil, SRIET", "pream-kumar.jpg"),
+                ]),
+                ("Secretary's", [
+                    ("Mrs. U. Nandhini", "AP/Civil, SRIET", "nandhini.jpg"),
+                    ("Mrs. M. P. Meera", "AP/Civil, SRIET", "meera.jpg"),
+                ]),
+                ("Coordinators", [
+                    ("Mrs. M. Priyanka", "AP/Civil, SRIET", "priyanka.jpg"),
+                    ("Mr. K. Aswin Kumar", "AP/Civil, SRIET", "aswin-kumar.jpg"),
+                    ("Mrs. A. Srinisha", "AP/Civil, SRIET", "srinisha.jpg"),
+                ]),
+            ]
+        ),
+    ),
     "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
     "peer-review": ("Every paper is checked by at least two reviewers.", "<h2>Process</h2>" + L("Editorial check for scope, format and similarity", "Double-blind review by two experts", "Decision: accept, revise or reject", "Revised papers are verified before final acceptance") + "<h2>Criteria</h2>" + L("Originality", "Technical soundness", "Clarity", "Relevance to the themes")),
     "registration-fee": ("Fees cover the sessions, proceedings and refreshments.", "<table><tr><th>Category</th><th>Early</th><th>Regular</th></tr><tr><td>Student / Scholar</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Faculty</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Industry</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>International</td><td>USD 000</td><td>USD 000</td></tr></table><p class='note'>Replace the placeholder amounts with the approved fees.</p>"),
@@ -202,11 +239,94 @@ P = {
         "1) Coimbatore Bus stand (Singanallur) - Distance 20.2 km</p>"
         "<h2>Map</h2><p>Embed your map here.</p>",
     ),
+    "places-to-visit": ("Explore notable places around Coimbatore during your visit.", "<h2>Nearby Attractions</h2><p>Add details of places to visit in and around Coimbatore here.</p>"),
+    "keynote-speakers": (
+        "Conference leadership, editors, and advisory committees.",
+        "<h2>Chief Patrons</h2>"
+        + L(
+            "Dr. Madan A Sendhil – Chairman, SRIET",
+            "Prof. S. Shanmugam – Managing Trustee, SRIET",
+        )
+        + "<h2>Patrons</h2>"
+        + L(
+            "Dr. H. Ganesan – Principal, SRIET",
+            "Dr. R. Thenmozhi – Academic Advisor, SRIET",
+        )
+        + "<h2>Convenor</h2>"
+        + L("Dr. A. Suresh Kumar – Professor &amp; Head, Department of Civil Engineering, SRIET")
+        + "<h2>Organizing Chair</h2>"
+        + L(
+            "Mr. K. Vijay Sankar, Assistant Professor, Department of Civil Engineering, SRIET",
+            "Mr. S. Pream Kumar, Assistant Professor, Department of Civil Engineering, SRIET",
+        )
+        + "<h2>Conference Secretarys</h2>"
+        + L(
+            "Mrs. U. Nandhini, Assistant Professor, Department of Civil Engineering, SRIET",
+            "Mrs. M. P. Meera, Assistant Professor, Department of Civil Engineering, SRIET",
+        )
+        + "<h2>Proceedings Editors</h2>"
+        + L(
+            "Dr Sivaganesan Selvaraj, Research Assistant Professor, Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University (HK PolyU).",
+            "Dr. R. Thenmozhi, Professor/ Academic Advisor, SRIET.",
+        )
+        + "<h2>International Advisory Committee</h2>"
+        + L(
+            "Dr Sivaganesan Selvaraj, Research Assistant Professor, Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University (HK PolyU).",
+            "Prof. Dr. Subash Thanappan, Professor, Head of the Department of Civil Engineering, KAAF University, Ghana.",
+            "Dr. Prem Kumar Vagestan, Assistant Professor, Department of Civil Engineering, Faculty of Engineering and Technology, Villa College in Malé, Maldives.",
+        )
+        + "<h2>National Advisory Committee</h2>"
+        + L(
+            "Dr. Madan A Sendhil – Chancellor Rathinam Global University, Chairman – SRIET.",
+            "Prof. S. Shanmugam - Chairman United Institutions, Managing Trustee – SRIET.",
+            "Dr. Gangolu Appa Rao, Professor, Department of Civil Engineering, IIT Madras.",
+            "Dr. Prabakar Jayaraman, Chief Scientist at CSIR-Structural Engineering Research Centre (SERC), Chennai.",
+            "Dr. R. Siva Chidambaram, Principal Scientist/Associate Professor at Central Building Research Institute (CBRI), Roorkee, Uttarakhand (India).",
+            "Dr. Murugan S. Researcher at the Indira Gandhi Centre for Atomic Research (IGCAR) in Kalpakkam, Tamil Nadu.",
+            "Dr. T. Palanisamy is an Associate Professor, Department of Civil Engineering at the National Institute of Technology Karnataka (NITK), Surathkal.",
+            "Dr. S. T. Ramesh, Professor HAG, Civil Engineering / Dean Academic, NIT Trichy.",
+            "Dr. Prakash Nanthagopalan, Professor, Department of Civil Engineering and Associate Dean (EHS/IPS-III), IIT Bombay.",
+            "Dr. S. Parivallal. Chief Scientist and Advisor (Management), CSIR–Structural Engineering Research Centre (CSIR-SERC), Chennai, India.",
+            "Dr. R. Vedalakshmi, Retired Scientist-G (formerly Principal Scientist), CSIR–CECRI, Karaikudi, Tamil Nadu.",
+            "Dr. K. Mahendran, Retired Professor &amp; Director, Gandhigram Rural Institute-Deemed to be University, Dindigul, Tamil Nadu, India.",
+            "Dr. J. Jayapal, Assistant Professor, Department of Civil Engineering, NIT Jamshedpur.",
+            "Dr. Haridharan M K, Assistant Professor, Department of Civil Engineering, National Institute of Technology, Arunachal Pradesh (NITAP).",
+            "Dr. L. Parthiban (Parthiban Loganathan), Associate Professor, Vellore Institute of Technology (VIT), Vellore.",
+        )
+        + "<h2>Conference Coordinators</h2>"
+        + L(
+            "Mrs. M. Priyanka - Assistant Professor, Civil, SRIET",
+            "Mr. K. Aswin Kumar - Assistant Professor, Civil, SRIET",
+            "Mrs. A. Srinisha - Assistant Professor, Civil, SRIET",
+        ),
+    ),
     "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:icieem@gmail.com'>icieem@gmail.com</a></p><h2>Phone</h2><p>+91 00000 00000</p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
     "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
-    "submission": ("Prepare your paper using the guidelines and send it through the portal.", "<h2>Guidelines</h2>" + L("Length: 6–8 pages, A4, single column", "English; 12 pt body text", "Title, abstract of up to 250 words, 4–6 keywords", "Submit as PDF and Word through the portal", "References in a consistent numeric style") + "<h2>How to submit</h2>" + L("Register an author account", "Upload the paper", "Track review status by email") + "<p><a class='btn' href='#'>Open submission portal</a></p>"),
-    "publication": ("Accepted and presented papers will be published.", "<h2>Proceedings</h2><p>Add the publisher, ISBN or ISSN and indexing details.</p><h2>Selected papers</h2><p>Add the partner journals and the selection process.</p>"),
-    "registration": ("At least one author must register for each accepted paper.", "<h2>Steps</h2>" + L("Check the <a href='registration-fee.html'>fee</a> for your category", "Pay online or by bank transfer", "Upload the receipt", "Receive confirmation by email") + "<p><a class='btn' href='#'>Register now</a></p>"),
+    "submission": (
+        "There is no specific format prescribed for full-length paper submission. Authors may prepare their manuscripts in Times New Roman, font size 12, with 1.5 line spacing. The plagiarism level must be below 20%, and there are no page restrictions. The official template will be provided after acceptance of the paper.",
+        "<p>Paper submission has to be done using the Microsoft CMT</p>"
+        "<p><strong>Link:</strong> <a href='https://cmt3.research.microsoft.com/ISDCP2027/Submission/Index' target='_blank' rel='noopener'>https://cmt3.research.microsoft.com/ISDCP2027/Submission/Index</a></p>"
+        "<p><a class='btn' href='https://cmt3.research.microsoft.com/ISDCP2027/Submission/Index' target='_blank' rel='noopener'>How to Submit</a></p>",
+    ),
+    "publication": (
+        "Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process.",
+        "<h2>ISDCP 2026 - E3S Web of Conferences (Scopus Indexed)</h2>"
+        "<p>ISDCP 2026 (2nd Edition): Top 60 papers were published in E3S Web of Conference (Scopus Indexed): <a href='https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html' target='_blank' rel='noopener'>https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html</a></p>"
+        "<h2>ISDCP 2027 - Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process</h2>"
+        + L(
+            "The Article Processing Fee for the E3S Web of Conferences is <strong>120 Euros (excluding the conference registration fee)</strong>.",
+            "A fee waiver of <strong>20 Euro per paper</strong> will be provided for <strong>international co-authors</strong>.",
+            "Preference will be given to manuscripts with international collaborations.",
+        ),
+    ),
+    "registration": (
+        "At least one author must register for each accepted paper.",
+        "<h2>Registration Fee (Excluding Publication)</h2>"
+        "<table><tr><th>Category</th><th>India</th><th>Foreign</th></tr>"
+        "<tr><td>Industry</td><td>Rs. 5000/-</td><td>300 USD</td></tr>"
+        "<tr><td>Academia</td><td>Rs. 3000/-</td><td>200 USD</td></tr>"
+        "<tr><td>Students/Scholars</td><td>Rs. 2500/-</td><td>100 USD</td></tr></table>",
+    ),
 }
 
 for s, (lead, body) in P.items():

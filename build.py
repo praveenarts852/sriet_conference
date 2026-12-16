@@ -217,7 +217,64 @@ P = {
         ),
     ),
     "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
-    "peer-review": ("Every paper is checked by at least two reviewers.", "<h2>Process</h2>" + L("Editorial check for scope, format and similarity", "Double-blind review by two experts", "Decision: accept, revise or reject", "Revised papers are verified before final acceptance") + "<h2>Criteria</h2>" + L("Originality", "Technical soundness", "Clarity", "Relevance to the themes")),
+    "peer-review": (
+        "Peer Review Policy – ISDCP 2027 Conference Proceedings",
+        "<h2>1. Initial Submission</h2>"
+        + L(
+            "<strong>Manuscript Upload:</strong> Authors must submit their complete papers via the official conference submission portal before the announced deadline.",
+            "<strong>Submission Standards:</strong> Papers should comply with the prescribed formatting and style requirements. Submissions must be original, unpublished, and not under review by any other conference or journal.",
+        )
+        + "<h2>2. Preliminary Screening</h2>"
+        + L(
+            "<strong>Editorial Review:</strong> Each manuscript will first undergo an editorial check to confirm its alignment with the conference themes, formatting guidelines, and basic quality requirements.",
+            "<strong>Plagiarism Verification:</strong> All submissions will be scanned using plagiarism detection software. Any paper with unacceptable levels of similarity will be rejected outright.",
+        )
+        + "<h2>3. Reviewer Allocation</h2>"
+        + L(
+            "<strong>Assignment of Experts:</strong> The Technical Program Committee (TPC) will designate at least two reviewers who specialize in the relevant subject area.",
+            "<strong>Review Format:</strong> The process will follow a single-blind model—reviewers will know the authors&rsquo; identities, while authors will not know the reviewers.",
+        )
+        + "<h2>4. Review Process</h2>"
+        + "<ul>"
+        + "<li><strong>Assessment Parameters:</strong> Reviewers will evaluate manuscripts based on:"
+        + L(
+            "Relevance to conference scope",
+            "Originality and contribution to knowledge",
+            "Technical accuracy and methodological rigor",
+            "Quality of presentation and organization",
+            "Adequacy of literature review and referencing",
+            "Impact and importance of findings",
+        )
+        + "</li>"
+        + "<li><strong>Reviewer Feedback:</strong> Detailed reports will be provided with constructive comments. Recommendations will fall under one of four categories: Accept, Minor Revision, Major Revision, or Reject.</li>"
+        + "</ul>"
+        + "<h2>5. Editorial Decision</h2>"
+        + L(
+            "<strong>Synthesis of Reviews:</strong> The TPC will consider all reviewer feedback before making a decision. In cases of conflicting evaluations, a third reviewer may be consulted.",
+            "<strong>Author Notification:</strong> Authors will be informed of the decision and will receive reviewer comments. If revisions are requested, a resubmission deadline will be specified.",
+        )
+        + "<h2>6. Revision and Resubmission</h2>"
+        + L(
+            "<strong>Revised Papers:</strong> Authors must resubmit revised manuscripts with a response document addressing reviewer comments.",
+            "<strong>Further Review:</strong> In cases of major revisions, the revised submission may be sent back to the same reviewers for re-evaluation.",
+        )
+        + "<h2>7. Final Decision</h2>"
+        + L(
+            "<strong>Acceptance:</strong> The TPC will finalize decisions after reviewing the revised versions.",
+            "<strong>Official Communication:</strong> Accepted authors will receive an acceptance letter along with instructions for preparing the final manuscript for publication.",
+        )
+        + "<h2>8. Preparation for Publication</h2>"
+        + L(
+            "<strong>Camera-Ready Copy:</strong> Authors must upload the final version of their paper in line with publisher formatting guidelines.",
+            "<strong>Final Checks:</strong> The editorial team will carry out proofreading and formatting consistency checks.",
+            "<strong>Proceedings Assembly:</strong> All accepted and finalized papers will be compiled into the official conference proceedings, which will be published and indexed in recognized academic databases.",
+        )
+        + "<h2>9. Post-Conference Requirements</h2>"
+        + L(
+            "<strong>Mandatory Presentation:</strong> Inclusion in the proceedings requires authors to present their papers during the conference.",
+            "<strong>Digital Access:</strong> Published proceedings will be accessible online through the publisher&rsquo;s platform and shared with registered participants.",
+        ),
+    ),
     "registration-fee": ("Fees cover the sessions, proceedings and refreshments.", "<table><tr><th>Category</th><th>Early</th><th>Regular</th></tr><tr><td>Student / Scholar</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Faculty</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Industry</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>International</td><td>USD 000</td><td>USD 000</td></tr></table><p class='note'>Replace the placeholder amounts with the approved fees.</p>"),
     "venue": (
         "The conference takes place on our college campus.",

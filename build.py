@@ -80,7 +80,7 @@ def head(root, t, home=False, active_slug="index"):
         f'<link rel="stylesheet" href="{root}css/{c}.css">'
         for c in ["style", "header", "homepage" if home else "pages", "footer", "responsive"]
     )
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | ISDCP 2026</title>
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} | ICIEEM 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 {css}</head><body>
 <div class="topbar"><div class="wrap">
@@ -218,7 +218,7 @@ P = {
     ),
     "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
     "peer-review": (
-        "Peer Review Policy – ISDCP 2027 Conference Proceedings",
+        "Peer Review Policy – ICIEEM 2027 Conference Proceedings",
         "<h2>1. Initial Submission</h2>"
         + L(
             "<strong>Manuscript Upload:</strong> Authors must submit their complete papers via the official conference submission portal before the announced deadline.",
@@ -361,15 +361,16 @@ P = {
     "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
     "submission": (
         "There is no specific format prescribed for full-length paper submission. Authors may prepare their manuscripts in Times New Roman, font size 12, with 1.5 line spacing. The plagiarism level must be below 20%, and there are no page restrictions. The official template will be provided after acceptance of the paper.",
-        "<p>Paper submission has to be done using the Microsoft CMT</p>"
-        "<p><strong>Link:</strong> <a href='https://cmt3.research.microsoft.com/ISDCP2027/Submission/Index' target='_blank' rel='noopener'>https://cmt3.research.microsoft.com/ISDCP2027/Submission/Index</a></p>"
-        "<p><a class='btn' href='https://cmt3.research.microsoft.com/ISDCP2027/Submission/Index' target='_blank' rel='noopener'>How to Submit</a></p>",
+        "<p style='display:flex;gap:12px;flex-wrap:wrap'>"
+        "<a class='btn' href='../assets/Docs/how_to_submit.pdf' target='_blank' rel='noopener'>How to Submit</a>"
+        "<a class='btn' href='../assets/Docs/E3S%20Template.docx' target='_blank' rel='noopener'>Paper Template</a>"
+        "</p>",
     ),
     "publication": (
         "Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process.",
-        "<h2>ISDCP 2026 - E3S Web of Conferences (Scopus Indexed)</h2>"
-        "<p>ISDCP 2026 (2nd Edition): Top 60 papers were published in E3S Web of Conference (Scopus Indexed): <a href='https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html' target='_blank' rel='noopener'>https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html</a></p>"
-        "<h2>ISDCP 2027 - Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process</h2>"
+        "<h2>ICIEEM 2026 - E3S Web of Conferences (Scopus Indexed)</h2>"
+        "<p>ICIEEM 2026 (2nd Edition): Top 60 papers were published in E3S Web of Conference (Scopus Indexed): <a href='https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html' target='_blank' rel='noopener'>https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html</a></p>"
+        "<h2>ICIEEM 2027 - Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process</h2>"
         + L(
             "The Article Processing Fee for the E3S Web of Conferences is <strong>120 Euros (excluding the conference registration fee)</strong>.",
             "A fee waiver of <strong>20 Euro per paper</strong> will be provided for <strong>international co-authors</strong>.",
@@ -459,7 +460,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
   <div class="wrap intro-grid">
     <div class="intro">
       <span class="eyebrow">Conference Overview</span>
-      <p class="lead">Safer, stronger and more sustainable infrastructure starts with shared knowledge. ISDCP brings engineers, researchers and students together to share it.</p>
+      <p class="lead">Safer, stronger and more sustainable infrastructure starts with shared knowledge. ICIEEM brings engineers, researchers and students together to share it.</p>
       <div class="facts">
         <div><b>2</b><span>days of keynotes, paper sessions &amp; workshops</span></div>
         <div><b>7</b><span>themes across civil engineering</span></div>
@@ -593,7 +594,7 @@ with open("index.html", "w") as f:
 
 with open("README.md", "w") as f:
     f.write(
-        "# ISDCP Website\nOpen `index.html`.\n\n"
+        "# ICIEEM Website\nOpen `index.html`.\n\n"
         "## Images in assets/images/\n"
         "- `college-building.jpg` (3045 x 1232) for hero, venue, and footer banner\n"
         "- `hero-building.png` for the hero campus showcase\n"

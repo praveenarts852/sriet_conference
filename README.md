@@ -1,4 +1,4 @@
-# ISDCP Website
+# ICIEEM Website
 Open `index.html`.
 
 ## Images in assets/images/

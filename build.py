@@ -14,7 +14,6 @@ NAV = [
         ("Committee", "pages/committee.html"),
         ("Acknowledgment", "pages/acknowledgment.html"),
         ("Peer Review Policy", "pages/peer-review.html"),
-        ("Registration Fee", "pages/registration-fee.html"),
         ("Venue", "pages/venue.html"),
         ("Places to Visit", "pages/places-to-visit.html"),
         ("Keynote Speakers", "pages/keynote-speakers.html"),
@@ -28,7 +27,7 @@ NAV = [
 
 SIDE = [
     ("About", ["about-conference", "department-civil", "about-sriet"]),
-    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "registration-fee", "venue", "places-to-visit", "keynote-speakers", "important-dates"]),
+    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "venue", "places-to-visit", "keynote-speakers", "important-dates"]),
 ]
 
 DATES = [
@@ -129,8 +128,8 @@ def foot(root):
 <div class="cta-img"><img src="{root}assets/images/college-building.jpg" alt="SRIET College Campus Building" onerror="this.parentElement.classList.add('noimg');this.remove()"></div></section>
 <footer class="site-footer">
 <div class="f-info"><div class="f-item">{ic('<path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>')}<div><h4>Address</h4><p>SF NO : 162, Athipalayam, Thudiyalur to Kovil palayam Road, Coimbatore, India – 641 110.</p></div></div>
-<div class="f-item">{ic('<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>')}<div><h4>Contact</h4><p>0422 2697792, 7502665999, 7402664999, 7402667999</p></div></div>
-<div class="f-item">{ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<div><h4>E-mail</h4><p><a href="mailto:principal@sriet.ac.in">principal@sriet.ac.in</a></p></div></div></div>
+<div class="f-item">{ic('<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>')}<div><h4>Contact</h4><p>9842232948, 9944334638</p></div></div>
+<div class="f-item">{ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<div><h4>E-mail</h4><p><a href="mailto:icieem@sriet.ac.in">icieem@sriet.ac.in</a></p></div></div></div>
 <div class="f-copy"><p>Copyright © 2026 SRIET. All rights reserved.</p><span>Developed &amp; Maintained By <img src="{root}assets/images/infygain-logo.png" alt="infygain" onerror="this.replaceWith(document.createTextNode('infygain'))"></span></div></footer>
 <script src="{root}js/main.js"></script><script src="{root}js/navigation.js"></script><script src="{root}js/dropdown.js"></script></body></html>'''
 
@@ -308,7 +307,6 @@ P = {
             "<strong>Digital Access:</strong> Published proceedings will be accessible online through the publisher&rsquo;s platform and shared with registered participants.",
         ),
     ),
-    "registration-fee": ("Fees cover the sessions, proceedings and refreshments.", "<table><tr><th>Category</th><th>Early</th><th>Regular</th></tr><tr><td>Student / Scholar</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Faculty</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>Industry</td><td>₹ 0000</td><td>₹ 0000</td></tr><tr><td>International</td><td>USD 000</td><td>USD 000</td></tr></table><p class='note'>Replace the placeholder amounts with the approved fees.</p>"),
     "venue": (
         "The conference takes place on our college campus.",
         "<h2>Address</h2>"
@@ -401,8 +399,6 @@ P = {
     ),
     "publication": (
         "Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process.",
-        "<h2>ICIEEM 2026 - E3S Web of Conferences (Scopus Indexed)</h2>"
-        "<p>ICIEEM 2026 (2nd Edition): Top 60 papers were published in E3S Web of Conference (Scopus Indexed): <a href='https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html' target='_blank' rel='noopener'>https://www.e3s-conferences.org/articles/e3sconf/abs/2026/20/contents/contents.html</a></p>"
         "<h2>ICIEEM 2027 - Selected papers will be published in E3S Web of Conferences (Scopus-indexed) after a peer review process</h2>"
         + L(
             "The Article Processing Fee for the E3S Web of Conferences is <strong>120 Euros (excluding the conference registration fee)</strong>.",
@@ -452,7 +448,8 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
     <div>
       <span class="chip">Department of Civil Engineering · SRIET</span>
       <h1>ICIEEM 2027</h1>
-      <p class="sub">International Conference on Civil Engineering</p>
+      <p class="sub edition-badge">First Edition</p>
+      <p class="sub hero-full-title">The International Conference on Innovations in <span>Energy</span>, <span>Environmental sustainability</span> and <span>Material science</span></p>
       <p class="hero-desc">Advancing resilient structures, sustainable infrastructure, and field-ready engineering research through academic and industry collaboration.</p>
       <div class="cta">
         <a class="btn" href="pages/submission.html">Submit a paper</a>

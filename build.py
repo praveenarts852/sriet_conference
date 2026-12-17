@@ -327,7 +327,32 @@ P = {
         "1) Coimbatore Bus stand (Singanallur) - Distance 20.2 km</p>"
         "<h2>Map</h2><p>Embed your map here.</p>",
     ),
-    "places-to-visit": ("Explore notable places around Coimbatore during your visit.", "<h2>Nearby Attractions</h2><p>Add details of places to visit in and around Coimbatore here.</p>"),
+    "places-to-visit": (
+        "Explore the top 10 visiting places in and around Coimbatore during your visit.",
+        "<h2>Top 10 Visiting Places in Coimbatore</h2><div class='places-grid'>"
+        + "".join(
+            f"<article class='place-card'>"
+            f"<div class='place-img'><img src='../assets/images/places/{img}' alt='{name}' onerror=\"this.parentElement.classList.add('noimg');this.remove()\"></div>"
+            f"<div class='place-body'><h3>{idx}. {name}</h3><p>{desc}</p></div>"
+            f"</article>"
+            for idx, (name, desc, img) in enumerate(
+                [
+                    ("Adiyogi Shiva Statue &amp; Isha Yoga Center", "Standing 112 feet tall at the foothills of the Velliangiri Mountains, the Adiyogi Shiva bust is recognized by Guinness World Records as the largest bust sculpture in the world, alongside the serene Dhyanalinga.", "adiyogi.jpg"),
+                    ("Marudhamalai Murugan Temple", "Perched on a scenic 600-foot granite hill, this 12th-century Dravidian temple dedicated to Lord Murugan offers panoramic views of Coimbatore and the surrounding green hills.", "marudhamalai.jpg"),
+                    ("Gedee Car Museum", "A paradise for automobile enthusiasts displaying a rare, meticulously maintained collection of vintage and classic cars from the UK, France, Germany, Japan, and the US.", "gedee-car-museum.jpg"),
+                    ("Siruvani Waterfalls (Kovai Kutralam)", "Located inside the dense tropical forests of the Western Ghats, famous for its pristine beauty and the Siruvani Dam, reputed to have some of the sweetest-tasting natural water in the world.", "siruvani-waterfalls.jpg"),
+                    ("Perur Pateeswarar Temple", "An ancient Chola-era temple dedicated to Lord Shiva and Goddess Parvati, renowned for its intricate stone carvings, pillars, and the Golden Hall (Kanaka Sabhai).", "perur-temple.jpg"),
+                    ("VOC Park and Zoo", "Situated in the heart of Coimbatore, this popular recreational hub named after V.O. Chidambaram Pillai features a children's park, zoological enclosure, toy train, and aquarium.", "voc-park.jpg"),
+                    ("GD Naidu Museum / Regional Science Centre", "Dedicated to scientist and inventor G.D. Naidu, featuring interactive science exhibits, electronics, and technological innovations for students and tech enthusiasts.", "gd-naidu-museum.jpg"),
+                    ("Monkey Falls (Kaviyaruvi)", "Located near Aliyar Dam on the way to Valparai, surrounded by evergreen forests and rocky cliffs with cool, crystal-clear mountain stream waters.", "monkey-falls.jpg"),
+                    ("Eachanari Vinayagar Temple", "Located about 10 km from the city center, this prominent temple houses a majestic 6-foot-tall idol of Lord Ganesha.", "eachanari-temple.jpg"),
+                    ("Aliyar Dam and Park", "At the foothills of the Valparai mountain ranges with views of the Anamalai Hills, featuring a landscaped park, aquarium, and boating facilities.", "aliyar-dam.jpg"),
+                ],
+                1,
+            )
+        )
+        + "</div>",
+    ),
     "keynote-speakers": (
         "Conference leadership, editors, and advisory committees.",
         "<h2>Chief Patrons</h2>"

@@ -39,6 +39,33 @@ DATES = [
     ("Conference days", "19–20 February 2027"),
 ]
 
+COMMITTEE = [
+    ("Chief Patrons", [
+        ("Dr. Madan A Sendhil", "Chairman", "madan-sendhil.jpg"),
+        ("Prof. S. Shanmugam", "Managing Trustee", "shanmugam.jpg"),
+    ]),
+    ("Patrons", [
+        ("Dr. H. Ganesan", "Principal, SRIET", "ganesan.jpg"),
+        ("Dr. R. Thenmozhi", "Academic Advisor, SRIET", "thenmozhi.jpg"),
+    ]),
+    ("Convenor", [
+        ("Dr. A. Suresh Kumar", "Prof &amp; Head CIVIL, Sri Ranganathar Institute of Engineering and Technology", "suresh-kumar.jpg"),
+    ]),
+    ("Organizing Chair", [
+        ("Mr. K. Vijay Sankar", "AP/Civil, SRIET", "vijay-sankar.jpg"),
+        ("Mr. S. Pream Kumar", "AP/Civil, SRIET", "pream-kumar.jpg"),
+    ]),
+    ("Secretary's", [
+        ("Mrs. U. Nandhini", "AP/Civil, SRIET", "nandhini.jpg"),
+        ("Mrs. M. P. Meera", "AP/Civil, SRIET", "meera.jpg"),
+    ]),
+    ("Coordinators", [
+        ("Mrs. M. Priyanka", "AP/Civil, SRIET", "priyanka.jpg"),
+        ("Mr. K. Aswin Kumar", "AP/Civil, SRIET", "aswin-kumar.jpg"),
+        ("Mrs. A. Srinisha", "AP/Civil, SRIET", "srinisha.jpg"),
+    ]),
+]
+
 THEMES = [
     ("Material Science", "Design for floods, quakes and ageing assets."),
     ("Renewable Energy", "Advanced materials, analysis and retrofitting."),
@@ -86,7 +113,8 @@ def head(root, t, home=False, active_slug="index"):
 <span class="topbar-notice"><span class="topbar-dot" aria-hidden="true"></span><span><b>Call for papers is open.</b> Abstracts due 15 January 2027</span></span>
 <span class="topbar-links">
 <a href="mailto:icieem@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>icieem@gmail.com</a>
-<a href="tel:+910000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>+91 00000 00000</a>
+<a href="tel:+919842232948"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>9842232948</a>
+<a href="tel:+919944334638">9944334638</a>
 </span></div></div>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="{root}index.html" aria-label="SRIET ICIEEM 2027 Home">
@@ -124,7 +152,7 @@ def foot(root):
     soc = "".join(f'<a href="#" aria-label="{n}"><svg viewBox="0 0 24 24"><path d="{SOC[k]}"/></svg></a>' for k, n in [("f", "Facebook"), ("i", "Instagram"), ("l", "LinkedIn"), ("y", "YouTube")])
     col = lambda h, items: f'<div class="f-col"><h4>{h}</h4>' + "".join(f'<a href="#">{x}</a>' for x in items) + "</div>"
     ic = lambda d: f'<span class="ic"><svg viewBox="0 0 24 24">{d}</svg></span>'
-    return f'''<section class="cta-band"><div class="cta-text"><small>Interested in joining us ?</small><h2>Join Us For Information About<br>New Student Admissions</h2><a class="cta-btn" href="{root}pages/contact.html">Contact Us</a></div>
+    return f'''<section class="cta-band"><div class="cta-text cta-logo-text"><img class="cta-logo" src="{root}assets/icons/squadronz logo.png" alt="SquadronZ"></div>
 <div class="cta-img"><img src="{root}assets/images/college-building.jpg" alt="SRIET College Campus Building" onerror="this.parentElement.classList.add('noimg');this.remove()"></div></section>
 <footer class="site-footer">
 <div class="f-info"><div class="f-item">{ic('<path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>')}<div><h4>Address</h4><p>SF NO : 162, Athipalayam, Thudiyalur to Kovil palayam Road, Coimbatore, India – 641 110.</p></div></div>
@@ -220,32 +248,7 @@ P = {
                 for name, desc, img in members
             )
             + "</div>"
-            for role, members in [
-                ("Chief Patrons", [
-                    ("Dr. Madan A Sendhil", "Chairman", "madan-sendhil.jpg"),
-                    ("Prof. S. Shanmugam", "Managing Trustee", "shanmugam.jpg"),
-                ]),
-                ("Patrons", [
-                    ("Dr. H. Ganesan", "Principal, SRIET", "ganesan.jpg"),
-                    ("Dr. R. Thenmozhi", "Academic Advisor, SRIET", "thenmozhi.jpg"),
-                ]),
-                ("Convenor", [
-                    ("Dr. A. Suresh Kumar", "Prof &amp; Head CIVIL, Sri Ranganathar Institute of Engineering and Technology", "suresh-kumar.jpg"),
-                ]),
-                ("Organizing Chair", [
-                    ("Mr. K. Vijay Sankar", "AP/Civil, SRIET", "vijay-sankar.jpg"),
-                    ("Mr. S. Pream Kumar", "AP/Civil, SRIET", "pream-kumar.jpg"),
-                ]),
-                ("Secretary's", [
-                    ("Mrs. U. Nandhini", "AP/Civil, SRIET", "nandhini.jpg"),
-                    ("Mrs. M. P. Meera", "AP/Civil, SRIET", "meera.jpg"),
-                ]),
-                ("Coordinators", [
-                    ("Mrs. M. Priyanka", "AP/Civil, SRIET", "priyanka.jpg"),
-                    ("Mr. K. Aswin Kumar", "AP/Civil, SRIET", "aswin-kumar.jpg"),
-                    ("Mrs. A. Srinisha", "AP/Civil, SRIET", "srinisha.jpg"),
-                ]),
-            ]
+            for role, members in COMMITTEE
         ),
     ),
     "acknowledgment": ("We thank everyone who made ICIEEM possible.", "<h2>Supporters</h2>" + L("Management and Principal", "Sponsors and funding agencies", "Technical partners and professional bodies", "Reviewers, volunteers and student teams")),
@@ -413,7 +416,7 @@ P = {
             "Mrs. A. Srinisha - Assistant Professor, Civil, SRIET",
         ),
     ),
-    "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:icieem@gmail.com'>icieem@gmail.com</a></p><h2>Phone</h2><p>+91 00000 00000</p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
+    "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:icieem@gmail.com'>icieem@gmail.com</a></p><h2>Phone</h2><p><a href='tel:+919842232948'>9842232948</a>, <a href='tel:+919944334638'>9944334638</a></p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
     "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
     "submission": (
         "There is no specific format prescribed for full-length paper submission. Authors may prepare their manuscripts in Times New Roman, font size 12, with 1.5 line spacing. The plagiarism level must be below 20%, and there are no page restrictions. The official template will be provided after acceptance of the paper.",
@@ -466,7 +469,12 @@ th += (
 )
 
 tl = "<ul class='timeline'>" + "".join(f"<li><b>{d}</b>{n}</li>" for n, d in DATES) + "</ul>"
-ppl = "".join(f"<div class='person'><i>{r[0]}</i><b>Name</b><span>{r}</span></div>" for r in ["Chief Patron", "Conference Chair", "Organizing Secretary", "Technical Chair"])
+ppl = "".join(
+    f"<div class='person'><div class='person-photo'><img src='assets/images/committee/{img}' alt='{name}' loading='lazy' onerror=\"this.parentElement.classList.add('noimg');this.remove()\"></div>"
+    f"<b>{name}</b><span>{role}</span><p>{desc}</p></div>"
+    for role, members in COMMITTEE
+    for name, desc, img in members
+)
 
 home = head("", "Home", True, "index") + f'''<section class="hero">
   <div class="wrap">
@@ -631,7 +639,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
           </div>
           <div class="contact-row">
             <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 006 6L16 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
-            <div><strong>Phone</strong><p>+91 00000 00000</p></div>
+            <div><strong>Phone</strong><p><a href="tel:+919842232948">9842232948</a>, <a href="tel:+919944334638">9944334638</a></p></div>
           </div>
           <div class="contact-row">
             <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>

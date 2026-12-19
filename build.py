@@ -169,7 +169,7 @@ L = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
 P = {
     "about": ("The International Conference on Civil Engineering brings researchers, practitioners and students together.", "<h2>Explore</h2><p>Read about the <a href='about-conference.html'>conference</a>, the <a href='department-civil.html'>Department of Civil Engineering</a>, or <a href='about-sriet.html'>SRIET</a>.</p>"),
     "about-conference": (
-        "The International Conference on Innovations in Energy, Environmental sustainability and Material science (ICIEEM) is a transferring medium of academic experts and industrialists.",
+        "<strong>The International Conference on Innovations in Energy, Environmental sustainability and Material science (ICIEEM)</strong> is a transferring medium of academic experts and industrialists.",
         "<h2>About ICIEEM</h2>"
         "<p>Civil Engineers construct the entire world's framework. In doing so, they discreetly shape the historical backdrop of countries around the globe. The vast majority cannot envision existence without Civil Engineers' endless commitment to public health, safety, and way of life. By investigating civil engineering's impact in molding the world today, we can inventively imagine the advancement of tomorrow. High-rise buildings, bridges, subway stations, stunning airports, highways, and hydroelectric dams are part of the intriguing signs of human development and urbanization that Civil Engineers built.</p>",
     ),
@@ -547,7 +547,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
       <article class="feature-card">
         <div class="feature-media">
           <img src="assets/images/civil-infrastructure.jpg" alt="Modern cable-stayed civil engineering bridge and sustainable waterfront">
-          <span class="feature-tag">Symposium Scope</span>
+          <span class="feature-tag">About</span>
         </div>
         <div class="feature-body">
           <h3>About the conference</h3>

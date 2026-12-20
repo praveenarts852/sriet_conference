@@ -8,8 +8,55 @@
 .cta-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 38%)}
 .cta-img.noimg{display:grid;place-items:center;font:500 14px var(--ui);color:var(--steel);text-align:center;padding:20px}
 .cta-img.noimg::after{content:"Add your image here: assets/images/college-building.jpg (3045 × 1232 px)"}
-.cta-logo-text{align-items:center}
-.cta-logo{display:block;width:auto;height:140px;max-width:80%;object-fit:contain}
+.cta-logo-text{
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:24px;
+  padding:20px 32px;
+}
+.cta-logo{
+  display:block;
+  width:auto;
+  height:140px;
+  max-width:190px;
+  flex:none;
+  object-fit:contain;
+}
+.association-copy{
+  display:grid;
+  gap:3px;
+  min-width:0;
+  padding-left:24px;
+  border-left:1px solid #d6d8e8;
+  color:var(--ink);
+  line-height:1.25;
+  font-family:var(--ui);
+}
+.association-prefix{
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:#555d7b;
+}
+.association-center{
+  max-width:330px;
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+}
+.association-and{
+  font-family:Georgia,serif;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--amber);
+}
+.association-copy strong{
+  font-size:1.05rem;
+  letter-spacing:.08em;
+  font-weight:800;
+}
 .cta-img{height:180px;aspect-ratio:auto}
 .site-footer{background:var(--ink);color:#fff;font-family:'Inter','Segoe UI',Arial,sans-serif}
 .f-top{position:relative;display:grid;grid-template-columns:1.72fr 1fr 1fr 1fr;padding:40px 30px 0;min-height:418px;overflow:hidden}
@@ -25,6 +72,55 @@
 .f-item{display:flex;gap:16px;align-items:flex-start}.f-item .ic{flex:none;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .f-item .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6}
 .f-item h4{font:500 22px var(--ui);margin-bottom:6px;color:var(--amber)}.f-item p{font-size:16px;line-height:24px;max-width:400px;color:#fff}.f-item a{color:#fff;text-decoration:none}
-.f-copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,.28);border-top:1px solid rgba(255,255,255,.3);padding:12px 50px;font-size:15px}
-.f-copy span img{height:24px;vertical-align:middle;margin-left:6px}
-@media(max-width:1000px){.cta-band,.f-top,.f-info{grid-template-columns:1fr}.cta-band{height:auto}.cta-text{height:160px;padding:20px 24px}.cta-logo{height:120px}.cta-img{height:180px}.f-top{gap:28px;padding-bottom:110px}.f-info{gap:24px}.f-copy{padding:14px 24px}.f-brand h3{font-size:48px}}
+.f-social-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding:18px 16px 22px;
+  background:rgba(0,0,0,.2);
+  border-top:1px solid rgba(255,255,255,.18);
+}
+.f-social-row h4{
+  margin:0;
+  color:#fff;
+  font:600 16px var(--ui);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.f-social-row .f-social{display:flex;align-items:center;gap:10px}
+.f-social-row .f-social a{
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  text-decoration:none;
+  transition:.2s ease;
+}
+.f-social-row .f-social a:hover{
+  border-color:var(--amber);
+  background:var(--amber);
+  color:var(--ink);
+  transform:translateY(-2px);
+}
+.f-social-row .f-social svg{
+  width:18px;
+  height:18px;
+  fill:currentColor;
+}
+@media(max-width:1000px){
+  .cta-band,.f-top,.f-info{grid-template-columns:1fr}
+  .cta-band{height:auto}
+  .cta-text{height:160px;padding:20px 24px}
+  .cta-logo-text{gap:18px}
+  .cta-logo{height:100px;max-width:150px}
+  .association-copy{padding-left:18px}
+  .cta-img{height:180px}
+  .f-top{gap:28px;padding-bottom:110px}
+  .f-info{gap:24px}
+  .f-social-row{flex-wrap:wrap;padding:16px 24px 20px}
+  .f-brand h3{font-size:48px}
+}

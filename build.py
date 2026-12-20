@@ -12,12 +12,12 @@ NAV = [
         ("Ethics Statement", "pages/ethics.html"),
         ("Call for Paper", "pages/call-for-paper.html"),
         ("Committee", "pages/committee.html"),
-        ("Acknowledgment", "pages/acknowledgment.html"),
-        ("Peer Review Policy", "pages/peer-review.html"),
-        ("Venue", "pages/venue.html"),
-        ("Places to Visit", "pages/places-to-visit.html"),
         ("Keynote Speakers", "pages/keynote-speakers.html"),
+        ("Peer Review Policy", "pages/peer-review.html"),
         ("Important Dates", "pages/important-dates.html"),
+        ("Venue", "pages/venue.html"),
+        ("Acknowledgment", "pages/acknowledgment.html"),
+        ("Places to Visit", "pages/places-to-visit.html"),
     ]),
     ("Submission", "pages/submission.html", None),
     ("Publication", "pages/publication.html", None),
@@ -25,9 +25,11 @@ NAV = [
     ("Contact", "pages/contact.html", None),
 ]
 
+MAP_URL = "https://maps.app.goo.gl/4YttgimQ5gUBbNv57"
+
 SIDE = [
     ("About", ["about-conference", "department-civil", "about-sriet"]),
-    ("Conference", ["ethics", "call-for-paper", "committee", "acknowledgment", "peer-review", "venue", "places-to-visit", "keynote-speakers", "important-dates"]),
+    ("Conference", ["ethics", "call-for-paper", "committee", "keynote-speakers", "peer-review", "important-dates", "venue", "acknowledgment", "places-to-visit"]),
 ]
 
 DATES = [
@@ -149,16 +151,34 @@ SOC = {
 
 def foot(root):
     fb = "this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fb',textContent:this.alt}))"
-    soc = "".join(f'<a href="#" aria-label="{n}"><svg viewBox="0 0 24 24"><path d="{SOC[k]}"/></svg></a>' for k, n in [("f", "Facebook"), ("i", "Instagram"), ("l", "LinkedIn"), ("y", "YouTube")])
+    soc = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{name}">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{SOC[key]}"/></svg></a>'
+        for key, name, url in [
+            ("f", "Facebook", "https://www.facebook.com/sriet.example"),
+            ("i", "Instagram", "https://www.instagram.com/sriet.example"),
+            ("l", "LinkedIn", "https://www.linkedin.com/company/sriet-example"),
+            ("y", "YouTube", "https://www.youtube.com/@sriet-example"),
+        ]
+    )
     col = lambda h, items: f'<div class="f-col"><h4>{h}</h4>' + "".join(f'<a href="#">{x}</a>' for x in items) + "</div>"
     ic = lambda d: f'<span class="ic"><svg viewBox="0 0 24 24">{d}</svg></span>'
-    return f'''<section class="cta-band"><div class="cta-text cta-logo-text"><img class="cta-logo" src="{root}assets/icons/squadronz logo.png" alt="SquadronZ"></div>
+    return f'''<section class="cta-band"><div class="cta-text cta-logo-text">
+<img class="cta-logo" src="{root}assets/icons/squadronz logo.png" alt="SquadronZ">
+<div class="association-copy" aria-label="In association with the Center for Continuing Education and Squadron 2K27">
+<span class="association-prefix">IN ASSOCIATION WITH</span>
+<span class="association-center">THE CENTER FOR CONTINUING EDUCATION</span>
+<span class="association-and">&amp;</span>
+<strong>SQUADRON 2K27</strong>
+</div>
+</div>
 <div class="cta-img"><img src="{root}assets/images/college-building.jpg" alt="SRIET College Campus Building" onerror="this.parentElement.classList.add('noimg');this.remove()"></div></section>
 <footer class="site-footer">
 <div class="f-info"><div class="f-item">{ic('<path d="M12 21s-7-6.200-7-11a7 7 0 0114 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>')}<div><h4>Address</h4><p>SF NO : 162, Athipalayam, Thudiyalur to Kovil palayam Road, Coimbatore, India – 641 110.</p></div></div>
 <div class="f-item">{ic('<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>')}<div><h4>Contact</h4><p>9842232948, 9944334638</p></div></div>
 <div class="f-item">{ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<div><h4>E-mail</h4><p><a href="mailto:icieem@sriet.ac.in">icieem@sriet.ac.in</a></p></div></div></div>
-<div class="f-copy"><p>Copyright © 2026 SRIET. All rights reserved.</p><span>Developed &amp; Maintained By <img src="{root}assets/images/infygain-logo.png" alt="infygain" onerror="this.replaceWith(document.createTextNode('infygain'))"></span></div></footer>
+<div class="f-social-row"><h4>Follow SRIET</h4><div class="f-social">{soc}</div></div>
+ </footer>
 <script src="{root}js/main.js"></script><script src="{root}js/navigation.js"></script><script src="{root}js/dropdown.js"></script></body></html>'''
 
 
@@ -171,7 +191,10 @@ P = {
     "about-conference": (
         "<strong>The International Conference on Innovations in Energy, Environmental sustainability and Material science (ICIEEM)</strong> is a transferring medium of academic experts and industrialists.",
         "<h2>About ICIEEM</h2>"
-        "<p>Civil Engineers construct the entire world's framework. In doing so, they discreetly shape the historical backdrop of countries around the globe. The vast majority cannot envision existence without Civil Engineers' endless commitment to public health, safety, and way of life. By investigating civil engineering's impact in molding the world today, we can inventively imagine the advancement of tomorrow. High-rise buildings, bridges, subway stations, stunning airports, highways, and hydroelectric dams are part of the intriguing signs of human development and urbanization that Civil Engineers built.</p>",
+        "<p>Civil Engineers construct the entire world's framework. In doing so, they discreetly shape the historical backdrop of countries around the globe. The vast majority cannot envision existence without Civil Engineers' endless commitment to public health, safety, and way of life. By investigating civil engineering's impact in molding the world today, we can inventively imagine the advancement of tomorrow. High-rise buildings, bridges, subway stations, stunning airports, highways, and hydroelectric dams are part of the intriguing signs of human development and urbanization that Civil Engineers built.</p>"
+        "<h2>Venue</h2>"
+        "<p>Sri Ranganathar Institute of Engineering and Technology (SRIET), Athipalayam, Thudiyalur to Kovilpalayam Road, Coimbatore - 641 110.</p>"
+        f"<p><a class='text-link' href='{MAP_URL}' target='_blank' rel='noopener noreferrer'>Open the conference venue in Google Maps →</a></p>",
     ),
     "department-civil": (
         "The Civil Engineering department is considered one of the oldest engineering disciplines, Civil Engineering involves planning, designing, and executing structural works.",
@@ -328,7 +351,8 @@ P = {
         "2) Pothanur Junction - Distance 22.2 km</p>"
         "<p><strong>Nearest Bus Stand:</strong><br>"
         "1) Coimbatore Bus stand (Singanallur) - Distance 20.2 km</p>"
-        "<h2>Map</h2><p>Embed your map here.</p>",
+        "<h2>Map</h2>"
+        f"<p><a class='text-link' href='{MAP_URL}' target='_blank' rel='noopener noreferrer'>Open the conference venue in Google Maps →</a></p>",
     ),
     "places-to-visit": (
         "Explore the top 10 visiting places in and around Coimbatore during your visit.",
@@ -388,6 +412,9 @@ P = {
         + "<h2>International Advisory Committee</h2>"
         + L(
             "Dr Sivaganesan Selvaraj, Research Assistant Professor, Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University (HK PolyU).",
+            "Dr. Gasim Hayder, Associate Professor, Assistant Dean for Research and Graduate Studies, Civil and Environmental Engineering Department, College of Engineering and Architecture, University of Nizwa, Oman.",
+            "Dr Jonathan Oti, Professor, Faculty of Computing, Engineering and Science, Civil Engineering, <a href=\"https://scholar.google.com/citations?view_op=view_org&amp;hl=en&amp;org=5531881320892209618\" target=\"_blank\" rel=\"noopener noreferrer\">University of South Wales</a>.",
+            "Dr. P. A. Muhammed Basheer, Structural Engineering, University of Leeds, UK.",
             "Prof. Dr. Subash Thanappan, Professor, Head of the Department of Civil Engineering, KAAF University, Ghana.",
             "Dr. Prem Kumar Vagestan, Assistant Professor, Department of Civil Engineering, Faculty of Engineering and Technology, Villa College in Malé, Maldives.",
         )
@@ -419,7 +446,7 @@ P = {
     "contact": ("Write to the organizing team.", "<h2>Email</h2><p><a href='mailto:icieem@gmail.com'>icieem@gmail.com</a></p><h2>Phone</h2><p><a href='tel:+919842232948'>9842232948</a>, <a href='tel:+919944334638'>9944334638</a></p><h2>Address</h2><p>Department of Civil Engineering, Sri Ranganathar Institute of Engineering and Technology, Coimbatore.</p>"),
     "important-dates": ("Plan your submission around these dates.", "<h2>Schedule</h2>" + tbl),
     "submission": (
-        "There is no specific format prescribed for full-length paper submission. Authors may prepare their manuscripts in Times New Roman, font size 12, with 1.5 line spacing. The plagiarism level must be below 20%, and there are no page restrictions. The official template will be provided after acceptance of the paper.",
+        "Authors are requested to submit their full-length papers through the <strong>CMT (Conference Management Toolkit) online submission portal</strong> using their registered login credentials. The manuscript must be prepared strictly according to the attached E3S Web of Conferences template and submission guidelines. Authors are advised to ensure that the plagiarism similarity index is below 20% before uploading their papers.",
         "<p style='display:flex;gap:12px;flex-wrap:wrap'>"
         "<a class='btn' href='../assets/Docs/how_to_submit.pdf' target='_blank' rel='noopener'>How to Submit</a>"
         "<a class='btn' href='../assets/Docs/E3S%20Template.docx' target='_blank' rel='noopener'>Paper Template</a>"
@@ -540,14 +567,14 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
 <section class="section alt" id="about">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="eyebrow">Academic Excellence</span><h2>About &amp; Host Department</h2></div>
+      <div><span class="eyebrow">Academic Excellence</span><h2>About the Conference &amp; Host Department</h2></div>
       <p class="section-sub">Bridging fundamental civil engineering research with modern construction practice at Sri Ranganathar Institute of Engineering and Technology.</p>
     </div>
     <div class="two">
       <article class="feature-card">
         <div class="feature-media">
           <img src="assets/images/civil-infrastructure.jpg" alt="Modern cable-stayed civil engineering bridge and sustainable waterfront">
-          <span class="feature-tag">About</span>
+          <span class="feature-tag">About the Conference</span>
         </div>
         <div class="feature-body">
           <h3>About the conference</h3>
@@ -626,7 +653,7 @@ home = head("", "Home", True, "index") + f'''<section class="hero">
           <img src="assets/images/college-building.jpg" alt="SRIET College Campus Building">
           <span>Main Academic Campus · Coimbatore</span>
         </div>
-        <div class="map">Embed your campus Google Map here</div>
+        <div class="map"><a class="text-link" href="https://maps.app.goo.gl/4YttgimQ5gUBbNv57" target="_blank" rel="noopener noreferrer">Open venue in Google Maps →</a></div>
         <p style="margin-top:16px"><a class="text-link" href="pages/venue.html">Directions &amp; travel details →</a></p>
       </div>
       <div class="contact-card">
@@ -661,7 +688,7 @@ with open("README.md", "w") as f:
         "## Images in assets/images/\n"
         "- `college-building.jpg` (3045 x 1232) for hero, venue, and footer banner\n"
         "- `hero-building.png` for the hero campus showcase\n"
-        "- `conference-symposium.jpg`, `civil-infrastructure.jpg`, `civil-lab.jpg` for homepage editorial sections\n"
+        "- `conference-symposium.jpg`, `civil-infrastructure.jpg`, `civil-lab.jpeg` for homepage editorial sections\n"
         "- `isdcp-logo.png`, `college-logo.png` for the reserved header & footer logo slots\n"
         "- `footer-sketch.png` (optional white line drawing of the building, transparent PNG)\n"
         "- `infygain-logo.png` (optional)\n\n"

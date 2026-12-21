@@ -208,8 +208,8 @@
 }
 .feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
 .feature-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
-.feature-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.feature-card:hover .feature-media img{transform:scale(1.04)}
+.feature-media img{width:100%;height:100%;object-fit:cover;object-position:center 48%;transform:scale(1.06);transition:transform .45s ease}
+.feature-card:hover .feature-media img{transform:scale(1.10)}
 .feature-tag{
   position:absolute;
   top:14px;left:14px;

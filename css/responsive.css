@@ -41,6 +41,7 @@
   .timeline{padding-top:0}
   .timeline li::before{display:none}
   .content{padding:24px 20px}
+  .member-photo{width:112px;height:132px}
 }
 @media (max-width:520px){
   body{font-size:15px;line-height:1.55}
@@ -125,7 +126,7 @@
 
   .people{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .person{padding:16px 10px;border-radius:12px}
-  .person-photo{width:82px;height:96px;margin-bottom:10px}
+  .person-photo{width:100px;height:118px;margin-bottom:10px}
   .person b{font-size:.82rem;line-height:1.35}
   .person span{font-size:.68rem;padding:3px 8px}
   .person p{font-size:.72rem;line-height:1.35}
@@ -179,7 +180,7 @@
   .content th,.content td{min-width:120px;padding:10px;font-size:.82rem}
   .committee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .member-card{padding:12px 8px}
-  .member-photo{width:82px;height:96px}
+  .member-photo{width:100px;height:118px}
   .member-card h3{font-size:.82rem}
   .member-card p{font-size:.72rem}
   .places-grid{grid-template-columns:1fr;gap:14px}
